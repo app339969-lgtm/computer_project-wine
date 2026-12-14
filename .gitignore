@@ -1,7 +1,0 @@
-.env
-/assets/uploads/news/*
-!/assets/uploads/news/.gitkeep
-/assets/uploads/teachers/*
-!/assets/uploads/teachers/.gitkeep
-.DS_Store
-Thumbs.db
