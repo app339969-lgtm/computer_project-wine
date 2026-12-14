@@ -71,6 +71,10 @@ function requireAdmin(req, res, next) {
     next();
 }
 
+function hashPassword(plain) {
+    return bcrypt.hashSync(plain, 10);
+}
+
 function verifyPassword(plain, hash) {
     return bcrypt.compareSync(plain, hash);
 }
@@ -85,5 +89,6 @@ module.exports = {
     verifySession,
     getAdminFromReq,
     requireAdmin,
+    hashPassword,
     verifyPassword,
 };

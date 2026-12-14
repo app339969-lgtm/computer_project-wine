@@ -2,24 +2,23 @@ const { escapeHtml: e, sanitizeRichText, formatDateTh } = require('./security');
 
 const SITE_NAME = 'แผนกวิชาคอมพิวเตอร์';
 const SITE_SUBTITLE = 'Computer Department';
-const DEPT_ADDRESS = 'อาคารเทคโนโลยีสารสนเทศ ชั้น 2 วิทยาลัยเทคนิคตัวอย่าง 123 ถ.พหลโยธิน กรุงเทพฯ 10900';
-const DEPT_PHONE = '02-123-4567';
-const DEPT_EMAIL = 'computer@college.ac.th';
 
-function publicLayout({ title, activePath, isDemo, content }) {
+function publicLayout({ title, activePath, isDemo, contactInfo, content }) {
     const navItems = [
         { href: '/', label: 'หน้าแรก', key: '/' },
         { href: '/about', label: 'เกี่ยวกับแผนก', key: '/about' },
         { href: '/curriculum', label: 'หลักสูตร', key: '/curriculum' },
         { href: '/teachers', label: 'บุคลากร', key: '/teachers' },
         { href: '/news', label: 'ข่าวประชาสัมพันธ์', key: '/news' },
-        { href: '/contact', label: 'ติดต่อแผนก', key: '/contact' },
+        { href: '/gallery', label: 'กิจกรรมและภาพถ่าย', key: '/gallery' },
+        { href: '/faq', label: 'คำถามที่พบบ่อย', key: '/faq' },
+        { href: '/contact', label: 'ติดต่อเรา', key: '/contact' },
     ];
 
     const demoBanner = isDemo
         ? `<div class="bg-warning text-dark text-center py-1 px-3 small fw-semibold">
                <i class="bi bi-database-exclamation me-1"></i>
-               Demo Mode: ยังไม่ได้เชื่อมต่อฐานข้อมูล MySQL (กำลังแสดงข้อมูลตัวอย่าง — ตั้งค่า DB_HOST, DB_NAME, DB_USER, DB_PASS ใน Vercel เพื่อใช้ MySQL จริง)
+               Demo Mode: แสดงข้อมูลตัวอย่าง (ตั้งค่า DB_HOST, DB_NAME, DB_USER, DB_PASS ใน Vercel เพื่อเชื่อมต่อ MySQL จริง)
            </div>`
         : '';
 
@@ -38,7 +37,7 @@ function publicLayout({ title, activePath, isDemo, content }) {
 </head>
 <body>
 ${demoBanner}
-<nav class="navbar navbar-expand-lg navbar-dark cd-navbar sticky-top">
+<nav class="navbar navbar-expand-xl navbar-dark cd-navbar sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="/">
             <span class="cd-brand-badge"><i class="bi bi-cpu-fill"></i></span>
@@ -51,9 +50,9 @@ ${demoBanner}
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+            <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1 mt-3 mt-xl-0">
                 ${navItems.map(n => `<li class="nav-item"><a class="nav-link ${activePath === n.key ? 'active' : ''}" href="${n.href}">${n.label}</a></li>`).join('')}
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                <li class="nav-item ms-xl-2 mt-2 mt-xl-0">
                     <a class="btn btn-cd-accent btn-sm" href="/admin/login"><i class="bi bi-shield-lock me-1"></i>Admin</a>
                 </li>
             </ul>
@@ -64,36 +63,43 @@ ${demoBanner}
 <footer class="cd-footer pt-5 pb-4 mt-5">
     <div class="container">
         <div class="row g-4">
-            <div class="col-lg-5">
+            <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
                     <span class="cd-brand-badge"><i class="bi bi-cpu-fill"></i></span>
                     <div><h5 class="mb-0 text-white fw-bold">${e(SITE_NAME)}</h5><small class="text-warning">${e(SITE_SUBTITLE)}</small></div>
                 </div>
                 <p class="small mb-0 opacity-75">มุ่งมั่นพัฒนากำลังคนด้านเทคโนโลยีสารสนเทศ การเขียนโปรแกรม ระบบเครือข่าย และนวัตกรรมดิจิทัลสู่มาตรฐานวิชาชีพ</p>
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-4 col-md-6">
                 <h6 class="text-warning fw-bold mb-3">เมนูลัด</h6>
-                <ul class="list-unstyled small d-grid gap-2">
-                    <li><a href="/">หน้าแรก</a></li>
-                    <li><a href="/about">เกี่ยวกับแผนก</a></li>
-                    <li><a href="/curriculum">หลักสูตรการเรียนการสอน</a></li>
-                    <li><a href="/teachers">ข้อมูลบุคลากร</a></li>
-                    <li><a href="/news">ข่าวประชาสัมพันธ์</a></li>
-                </ul>
+                <div class="row small">
+                    <div class="col-6 d-grid gap-2">
+                        <a href="/">หน้าแรก</a>
+                        <a href="/about">เกี่ยวกับแผนก</a>
+                        <a href="/curriculum">หลักสูตร</a>
+                        <a href="/teachers">บุคลากร</a>
+                    </div>
+                    <div class="col-6 d-grid gap-2">
+                        <a href="/news">ข่าวประชาสัมพันธ์</a>
+                        <a href="/gallery">กิจกรรมและภาพถ่าย</a>
+                        <a href="/faq">คำถามที่พบบ่อย</a>
+                        <a href="/contact">ติดต่อเรา</a>
+                    </div>
+                </div>
             </div>
             <div class="col-lg-4 col-md-6">
                 <h6 class="text-warning fw-bold mb-3">ติดต่อแผนก</h6>
                 <ul class="list-unstyled small d-grid gap-2 opacity-85">
-                    <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>${e(DEPT_ADDRESS)}</li>
-                    <li><i class="bi bi-telephone-fill text-warning me-2"></i>${e(DEPT_PHONE)}</li>
-                    <li><i class="bi bi-envelope-fill text-warning me-2"></i>${e(DEPT_EMAIL)}</li>
+                    <li><i class="bi bi-geo-alt-fill text-warning me-2"></i>${e(contactInfo.address)}</li>
+                    <li><i class="bi bi-telephone-fill text-warning me-2"></i>${e(contactInfo.phone)}</li>
+                    <li><i class="bi bi-envelope-fill text-warning me-2"></i>${e(contactInfo.email)}</li>
                 </ul>
             </div>
         </div>
         <hr class="border-secondary my-4">
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
             <span>&copy; ${new Date().getFullYear()} ${e(SITE_NAME)}. All rights reserved.</span>
-            <span>Powered by Node.js, MySQL &amp; Bootstrap 5</span>
+            <span>Computer Department Public Relations Website</span>
         </div>
     </div>
 </footer>
@@ -103,38 +109,72 @@ ${demoBanner}
 </html>`;
 }
 
-function renderHome({ latestNews, curriculums, stats, isDemo }) {
+function renderHome({ banners, latestNews, activityNews, activities, dept, stats, isDemo, contactInfo }) {
+    const bannerSlides = banners.length > 0 ? banners : [{
+        title: `ยินดีต้อนรับสู่${SITE_NAME}`,
+        subtitle: dept.intro,
+        image_url: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80',
+        link_url: '/curriculum',
+    }];
+
     const content = `
-<section class="cd-hero">
-    <div class="container position-relative">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-7">
-                <span class="cd-hero-pill mb-3"><i class="bi bi-stars"></i> ยินดีต้อนรับสู่${e(SITE_NAME)}</span>
-                <h1 class="display-5 fw-bold mb-3">สร้างนักพัฒนาและผู้เชี่ยวชาญเทคโนโลยี<span class="text-warning">ยุคดิจิทัล</span></h1>
-                <p class="lead opacity-90 mb-4">เรียนรู้การเขียนโปรแกรม พัฒนาเว็บแอปพลิเคชัน ระบบฐานข้อมูล เครือข่ายคอมพิวเตอร์ และความมั่นคงปลอดภัยไซเบอร์ ด้วยการลงมือปฏิบัติจริง</p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="/curriculum" class="btn btn-cd-accent btn-lg"><i class="bi bi-journal-code me-2"></i>ดูหลักสูตรการเรียน</a>
-                    <a href="/contact" class="btn btn-outline-light btn-lg rounded-3"><i class="bi bi-chat-dots me-2"></i>ติดต่อสอบถาม</a>
+<section id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        ${bannerSlides.map((b, idx) => `
+        <div class="carousel-item ${idx === 0 ? 'active' : ''}">
+            <div class="cd-hero" style="background: linear-gradient(rgba(8,39,68,0.78), rgba(13,59,102,0.85)), url('${e(b.image_url)}') center/cover no-repeat;">
+                <div class="container py-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <span class="cd-hero-pill mb-3"><i class="bi bi-stars"></i> ${e(dept.dept_name)}</span>
+                            <h1 class="display-5 fw-bold mb-3">${e(b.title)}</h1>
+                            <p class="lead opacity-90 mb-4">${e(b.subtitle)}</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="${e(b.link_url || '/curriculum')}" class="btn btn-cd-accent btn-lg"><i class="bi bi-journal-code me-2"></i>ดูหลักสูตรการเรียน</a>
+                                <a href="/contact" class="btn btn-outline-light btn-lg rounded-3"><i class="bi bi-chat-dots me-2"></i>ติดต่อเรา</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-5">
-                <div class="row g-3">
-                    <div class="col-6"><div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 text-center"><div class="display-6 fw-bold text-warning">${stats.curriculum}</div><div class="small">หลักสูตรทันสมัย</div></div></div>
-                    <div class="col-6"><div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 text-center"><div class="display-6 fw-bold text-warning">${stats.teachers}</div><div class="small">คณาจารย์ผู้เชี่ยวชาญ</div></div></div>
-                    <div class="col-6"><div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 text-center"><div class="display-6 fw-bold text-warning">${stats.news}+</div><div class="small">ข่าวสารและกิจกรรม</div></div></div>
-                    <div class="col-6"><div class="p-4 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-25 text-center"><div class="display-6 fw-bold text-warning">100%</div><div class="small">เน้นปฏิบัติจริง</div></div></div>
-                </div>
-            </div>
+        </div>`).join('')}
+    </div>
+    ${bannerSlides.length > 1 ? `
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>` : ''}
+</section>
+
+<section class="py-4 bg-white border-bottom">
+    <div class="container">
+        <div class="row g-3 text-center">
+            <div class="col-6 col-md-3"><div class="p-3"><div class="fs-2 fw-bold text-primary">${stats.news}</div><div class="small text-muted">ข่าวประชาสัมพันธ์</div></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><div class="fs-2 fw-bold text-primary">${stats.teachers}</div><div class="small text-muted">คณาจารย์ผู้สอน</div></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><div class="fs-2 fw-bold text-primary">${stats.curriculum}</div><div class="small text-muted">หลักสูตรที่เปิดสอน</div></div></div>
+            <div class="col-6 col-md-3"><div class="p-3"><div class="fs-2 fw-bold text-primary">${stats.activities}</div><div class="small text-muted">กิจกรรมและโครงการ</div></div></div>
         </div>
     </div>
 </section>
+
 <section class="py-5">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
-            <div><h2 class="cd-section-title mb-1">ข่าวประชาสัมพันธ์ล่าสุด</h2><p class="text-muted mb-0">อัปเดตกิจกรรม ผลงานนักศึกษา และประกาศสำคัญของแผนก</p></div>
-            <a href="/news" class="btn btn-outline-primary rounded-3">ดูทั้งหมด <i class="bi bi-arrow-right ms-1"></i></a>
+        <div class="cd-card p-4 p-lg-5 bg-white mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="cd-section-title mb-3">แนะนำ${e(dept.dept_name)}</h2>
+                    <p class="text-secondary mb-2">${e(dept.intro)}</p>
+                    <p class="text-muted small mb-0"><strong>ปรัชญา:</strong> ${e(dept.philosophy)}</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="/about" class="btn btn-cd-primary">อ่านประวัติและวิสัยทัศน์ <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
         </div>
-        <div class="row g-4">
+
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div><h2 class="cd-section-title mb-1">ข่าวประชาสัมพันธ์ล่าสุด</h2><p class="text-muted mb-0">ข่าวประกาศ ข่าวรับสมัคร และข่าวสารจากแผนก</p></div>
+            <a href="/news" class="btn btn-outline-primary rounded-3">ดูข่าวทั้งหมด <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4 mb-5">
             ${latestNews.map(item => `
             <div class="col-md-6 col-lg-4">
                 <article class="cd-card h-100 d-flex flex-column">
@@ -146,61 +186,67 @@ function renderHome({ latestNews, curriculums, stats, isDemo }) {
                         </div>
                         <h5 class="fw-bold mb-2">${e(item.title)}</h5>
                         <p class="text-muted small flex-grow-1">${e(item.summary)}</p>
-                        <a href="/news-detail?id=${Number(item.id)}" class="btn btn-cd-primary btn-sm align-self-start mt-2">อ่านรายละเอียด <i class="bi bi-arrow-right ms-1"></i></a>
+                        <a href="/news-detail?id=${Number(item.id)}" class="btn btn-cd-primary btn-sm align-self-start mt-2">อ่านรายละเอียด</a>
                     </div>
                 </article>
             </div>`).join('')}
         </div>
-    </div>
-</section>
-<section class="py-5 bg-white border-top border-bottom">
-    <div class="container">
+
         <div class="d-flex justify-content-between align-items-end mb-4">
-            <div><h2 class="cd-section-title mb-1">หลักสูตรที่เปิดสอน</h2><p class="text-muted mb-0">หลักสูตรมาตรฐานอาชีวศึกษาที่ตอบโจทย์อุตสาหกรรมไอที</p></div>
-            <a href="/curriculum" class="btn btn-outline-primary rounded-3">รายละเอียดหลักสูตร <i class="bi bi-arrow-right ms-1"></i></a>
+            <div><h2 class="cd-section-title mb-1">ข่าวกิจกรรมและภาพกิจกรรมล่าสุด</h2><p class="text-muted mb-0">บรรยากาศการเรียนรู้และโครงการนักศึกษา</p></div>
+            <a href="/gallery" class="btn btn-outline-primary rounded-3">ดูอัลบั้มภาพทั้งหมด <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
         <div class="row g-4">
-            ${curriculums.map(c => `
-            <div class="col-md-6 col-lg-4">
-                <div class="cd-card p-4 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span class="cd-icon-box"><i class="bi bi-laptop"></i></span>
-                        <span class="badge bg-primary-subtle text-primary fs-6">${e(c.level)} • ${e(c.duration)}</span>
+            ${activities.slice(0, 2).map(a => `
+            <div class="col-md-6">
+                <div class="cd-card h-100 d-flex flex-column">
+                    <img src="${e(a.cover_url)}" alt="${e(a.title)}" class="cd-card-img">
+                    <div class="p-4">
+                        <small class="text-primary fw-semibold"><i class="bi bi-calendar-event me-1"></i>${formatDateTh(a.activity_date)}</small>
+                        <h5 class="fw-bold mt-1">${e(a.title)}</h5>
+                        <p class="text-muted small mb-0">${e(a.description)}</p>
                     </div>
-                    <h5 class="fw-bold mb-2">${e(c.title)}</h5>
-                    <p class="text-muted small mb-3">${e(c.description)}</p>
-                    <div class="small text-secondary"><i class="bi bi-person-badge text-primary me-1"></i>ผู้รับผิดชอบ: ${e(c.coordinator_name || 'คณาจารย์ประจำแผนก')}</div>
+                </div>
+            </div>`).join('')}
+            ${activityNews.slice(0, 1).map(n => `
+            <div class="col-md-12">
+                <div class="cd-card p-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 bg-white">
+                    <div><span class="badge cd-badge-category me-2">${e(n.category)}</span><strong>${e(n.title)}</strong> <span class="text-muted small ms-2">${formatDateTh(n.published_at)}</span></div>
+                    <a href="/news-detail?id=${Number(n.id)}" class="btn btn-sm btn-cd-accent flex-shrink-0">อ่านข่าวกิจกรรม</a>
                 </div>
             </div>`).join('')}
         </div>
     </div>
 </section>`;
-    return publicLayout({ title: 'หน้าแรก', activePath: '/', isDemo, content });
+    return publicLayout({ title: 'หน้าแรก', activePath: '/', isDemo, contactInfo, content });
 }
 
-function renderAbout({ isDemo }) {
+function renderAbout({ dept, isDemo, contactInfo }) {
     const content = `
-<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">เกี่ยวกับ${e(SITE_NAME)}</h1><p class="mb-0 opacity-85">ประวัติความเป็นมา วิสัยทัศน์ พันธกิจ และความพร้อมด้านห้องปฏิบัติการ</p></div></section>
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">เกี่ยวกับ${e(dept.dept_name)}</h1><p class="mb-0 opacity-85">ประวัติความเป็นมา วิสัยทัศน์ พันธกิจ และปรัชญาของแผนก</p></div></section>
 <section class="py-5"><div class="container">
     <div class="row g-4 align-items-center mb-5">
         <div class="col-lg-6">
-            <h2 class="cd-section-title mb-3">ความเป็นมาของแผนก</h2>
-            <p class="text-secondary">แผนกวิชาคอมพิวเตอร์ก่อตั้งขึ้นเพื่อผลิตและพัฒนากำลังคนด้านเทคโนโลยีสารสนเทศและคอมพิวเตอร์ที่มีความรู้ความสามารถทั้งภาคทฤษฎีและภาคปฏิบัติ สามารถนำเทคโนโลยีสมัยใหม่ไปประยุกต์ใช้ในการพัฒนาซอฟต์แวร์ ระบบเครือข่าย และการบริหารจัดการข้อมูลในองค์กรได้อย่างมีประสิทธิภาพ</p>
-            <p class="text-secondary mb-0">เรามุ่งเน้นการเรียนรู้ผ่านโครงงานจริง (Project-Based Learning) ร่วมกับสถานประกอบการชั้นนำ เพื่อให้นักศึกษาพร้อมทำงานทันทีหลังสำเร็จการศึกษา</p>
+            <h2 class="cd-section-title mb-3">ประวัติความเป็นมา</h2>
+            <p class="text-secondary">${e(dept.history)}</p>
+            <div class="p-3 rounded-4 bg-warning bg-opacity-10 border border-warning mt-3">
+                <div class="fw-bold text-primary mb-1"><i class="bi bi-award-fill text-warning me-2"></i>ปรัชญาของแผนก</div>
+                <div class="text-dark fw-semibold">${e(dept.philosophy)}</div>
+            </div>
         </div>
         <div class="col-lg-6"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80" alt="ห้องปฏิบัติการคอมพิวเตอร์" class="img-fluid rounded-4 shadow-sm"></div>
     </div>
     <div class="row g-4">
-        <div class="col-md-6"><div class="cd-card p-4 h-100"><div class="cd-icon-box mb-3"><i class="bi bi-eye-fill"></i></div><h4 class="fw-bold text-primary">วิสัยทัศน์ (Vision)</h4><p class="text-muted mb-0">เป็นผู้นำในการผลิตกำลังคนด้านเทคโนโลยีดิจิทัลและนวัตกรรมซอฟต์แวร์ที่มีคุณภาพ มีคุณธรรม จริยธรรม และทักษะการเรียนรู้ตลอดชีวิต</p></div></div>
-        <div class="col-md-6"><div class="cd-card p-4 h-100"><div class="cd-icon-box mb-3"><i class="bi bi-bullseye"></i></div><h4 class="fw-bold text-primary">พันธกิจ (Mission)</h4><ul class="text-muted mb-0 ps-3"><li>จัดการเรียนการสอนที่ทันสมัย สอดคล้องกับมาตรฐานอุตสาหกรรมไอที</li><li>ส่งเสริมให้นักศึกษาสร้างสรรค์โครงงานและนวัตกรรมคอมพิวเตอร์</li><li>พัฒนาศักยภาพคณาจารย์และห้องปฏิบัติการให้ทันต่อเทคโนโลยี</li><li>บริการวิชาการด้านไอทีแก่ชุมชนและสถานประกอบการ</li></ul></div></div>
+        <div class="col-md-6"><div class="cd-card p-4 h-100"><div class="cd-icon-box mb-3"><i class="bi bi-eye-fill"></i></div><h4 class="fw-bold text-primary">วิสัยทัศน์ (Vision)</h4><p class="text-muted mb-0">${e(dept.vision)}</p></div></div>
+        <div class="col-md-6"><div class="cd-card p-4 h-100"><div class="cd-icon-box mb-3"><i class="bi bi-bullseye"></i></div><h4 class="fw-bold text-primary">พันธกิจ (Mission)</h4><div class="text-muted">${nl2br(e(dept.mission))}</div></div></div>
     </div>
 </div></section>`;
-    return publicLayout({ title: 'เกี่ยวกับแผนก', activePath: '/about', isDemo, content });
+    return publicLayout({ title: 'เกี่ยวกับแผนก', activePath: '/about', isDemo, contactInfo, content });
 }
 
-function renderCurriculum({ curriculums, isDemo }) {
+function renderCurriculum({ curriculums, isDemo, contactInfo }) {
     const content = `
-<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">หลักสูตรการเรียนการสอน</h1><p class="mb-0 opacity-85">สาขาวิชาและรายวิชาที่เปิดสอนใน${e(SITE_NAME)}</p></div></section>
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">หลักสูตรการเรียนการสอน</h1><p class="mb-0 opacity-85">หลักสูตรที่เปิดสอน ระดับการศึกษา รายละเอียดรายวิชา ระยะเวลา และคุณสมบัติผู้สมัคร</p></div></section>
 <section class="py-5"><div class="container">
     <div class="row g-4">
         ${curriculums.map(c => `
@@ -211,18 +257,19 @@ function renderCurriculum({ curriculums, isDemo }) {
                     <span class="badge bg-primary fs-6">${e(c.level)} • ${e(c.duration)}</span>
                 </div>
                 <p class="text-secondary">${e(c.description)}</p>
-                <div class="bg-light rounded-3 p-3 mb-3"><div class="fw-semibold small text-primary mb-1"><i class="bi bi-book me-1"></i>กลุ่มวิชาสำคัญ:</div><div class="small text-muted">${e(c.subjects_summary)}</div></div>
-                <div class="small text-muted"><i class="bi bi-person-check-fill text-primary me-1"></i>อาจารย์ผู้รับผิดชอบหลักสูตร: <strong>${e(c.coordinator_name || 'คณาจารย์ประจำแผนก')}</strong></div>
+                <div class="bg-light rounded-3 p-3 mb-3"><div class="fw-semibold small text-primary mb-1"><i class="bi bi-book me-1"></i>รายละเอียดรายวิชาสำคัญ:</div><div class="small text-muted">${e(c.subjects_summary)}</div></div>
+                <div class="bg-warning bg-opacity-10 rounded-3 p-3 mb-3"><div class="fw-semibold small text-dark mb-1"><i class="bi bi-person-check me-1 text-primary"></i>คุณสมบัติผู้สมัคร:</div><div class="small text-secondary">${e(c.eligibility || 'ตามเกณฑ์สำนักงานคณะกรรมการการอาชีวศึกษา')}</div></div>
+                <div class="small text-muted"><i class="bi bi-person-badge text-primary me-1"></i>อาจารย์ผู้รับผิดชอบ: <strong>${e(c.coordinator_name || 'คณาจารย์ประจำแผนก')}</strong></div>
             </div>
         </div>`).join('')}
     </div>
 </div></section>`;
-    return publicLayout({ title: 'หลักสูตรการเรียนการสอน', activePath: '/curriculum', isDemo, content });
+    return publicLayout({ title: 'หลักสูตร', activePath: '/curriculum', isDemo, contactInfo, content });
 }
 
-function renderTeachers({ teachers, isDemo }) {
+function renderTeachers({ teachers, isDemo, contactInfo }) {
     const content = `
-<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">บุคลากรและครูผู้สอน</h1><p class="mb-0 opacity-85">คณาจารย์ผู้เชี่ยวชาญประจำ${e(SITE_NAME)}</p></div></section>
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">บุคลากรและครูผู้สอน (${teachers.length} ท่าน)</h1><p class="mb-0 opacity-85">คณาจารย์ผู้เชี่ยวชาญประจำ${e(SITE_NAME)}</p></div></section>
 <section class="py-5"><div class="container">
     <div class="row g-4">
         ${teachers.map(t => `
@@ -243,12 +290,13 @@ function renderTeachers({ teachers, isDemo }) {
         </div>`).join('')}
     </div>
 </div></section>`;
-    return publicLayout({ title: 'บุคลากรและครูผู้สอน', activePath: '/teachers', isDemo, content });
+    return publicLayout({ title: 'บุคลากร', activePath: '/teachers', isDemo, contactInfo, content });
 }
 
-function renderNews({ newsList, categories, search, category, isDemo }) {
+function renderNews({ newsList, search, category, isDemo, contactInfo }) {
+    const categories = ['ข่าวประกาศ', 'ข่าวกิจกรรม', 'ข่าวรับสมัครนักเรียน', 'ข่าวสารจากแผนก'];
     const content = `
-<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">ข่าวประชาสัมพันธ์</h1><p class="mb-0 opacity-85">ติดตามข่าวสาร ประกาศ กิจกรรม และความสำเร็จของ${e(SITE_NAME)}</p></div></section>
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">ข่าวประชาสัมพันธ์</h1><p class="mb-0 opacity-85">ข่าวประกาศ ข่าวกิจกรรม ข่าวรับสมัครนักเรียน และข่าวสารจากแผนก</p></div></section>
 <section class="py-5"><div class="container">
     <form method="GET" action="/news" class="row g-3 mb-4 bg-white p-3 rounded-4 border shadow-sm">
         <div class="col-md-6"><input type="text" name="q" class="form-control" placeholder="ค้นหาข่าว..." value="${e(search)}"></div>
@@ -277,10 +325,10 @@ function renderNews({ newsList, categories, search, category, isDemo }) {
         </div>`).join('')}
     </div>`}
 </div></section>`;
-    return publicLayout({ title: 'ข่าวประชาสัมพันธ์', activePath: '/news', isDemo, content });
+    return publicLayout({ title: 'ข่าวประชาสัมพันธ์', activePath: '/news', isDemo, contactInfo, content });
 }
 
-function renderNewsDetail({ news, isDemo }) {
+function renderNewsDetail({ news, isDemo, contactInfo }) {
     const content = `
 <section class="py-5"><div class="container">
     <div class="mb-4"><a href="/news" class="btn btn-outline-secondary btn-sm rounded-3"><i class="bi bi-arrow-left me-1"></i>กลับหน้าข่าวประชาสัมพันธ์</a></div>
@@ -289,7 +337,7 @@ function renderNewsDetail({ news, isDemo }) {
         <div class="mb-3 d-flex flex-wrap align-items-center gap-3">
             <span class="badge cd-badge-category fs-6">${e(news.category)}</span>
             <span class="text-muted small"><i class="bi bi-calendar3 me-1"></i>${formatDateTh(news.published_at)}</span>
-            <span class="text-muted small"><i class="bi bi-person me-1"></i>${e(news.author_name || 'ผู้ดูแลระบบ')}</span>
+            <span class="text-muted small"><i class="bi bi-person me-1"></i>ผู้เผยแพร่: ${e(news.author_name || 'ผู้ดูแลระบบ')}</span>
             <span class="text-muted small"><i class="bi bi-eye me-1"></i>${Number(news.views)} ครั้ง</span>
         </div>
         <h1 class="fw-bold text-primary mb-4">${e(news.title)}</h1>
@@ -299,47 +347,109 @@ function renderNewsDetail({ news, isDemo }) {
         <div class="fs-6 lh-lg">${sanitizeRichText(news.content)}</div>
     </article>`}
 </div></section>`;
-    return publicLayout({ title: news ? news.title : 'ไม่พบข่าว', activePath: '/news', isDemo, content });
+    return publicLayout({ title: news ? news.title : 'ไม่พบข่าว', activePath: '/news', isDemo, contactInfo, content });
 }
 
-function renderContact({ msg, type, isDemo }) {
+function renderGallery({ activities, images, isDemo, contactInfo }) {
+    const content = `
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">กิจกรรมและภาพถ่าย</h1><p class="mb-0 opacity-85">อัลบั้มภาพกิจกรรม โครงการ และบรรยากาศการเรียนรู้ของนักศึกษา</p></div></section>
+<section class="py-5"><div class="container">
+    ${activities.map(act => {
+        const album = images.filter(img => Number(img.activity_id) === Number(act.id));
+        return `
+        <div class="cd-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3">
+                <div>
+                    <span class="badge bg-warning text-dark mb-2"><i class="bi bi-calendar-event me-1"></i>${formatDateTh(act.activity_date)}</span>
+                    <h4 class="fw-bold text-primary mb-1">${e(act.title)}</h4>
+                    <p class="text-muted mb-0">${e(act.description)}</p>
+                </div>
+            </div>
+            <div class="row g-3 mt-1">
+                ${(album.length > 0 ? album : [{ image_url: act.cover_url, caption: act.title }]).map(img => `
+                <div class="col-sm-6 col-md-4">
+                    <div class="border rounded-3 overflow-hidden h-100 bg-light">
+                        <img src="${e(img.image_url)}" alt="${e(img.caption || act.title)}" class="w-100" style="height:200px;object-fit:cover;">
+                        ${img.caption ? `<div class="p-2 small text-muted">${e(img.caption)}</div>` : ''}
+                    </div>
+                </div>`).join('')}
+            </div>
+        </div>`;
+    }).join('')}
+</div></section>`;
+    return publicLayout({ title: 'กิจกรรมและภาพถ่าย', activePath: '/gallery', isDemo, contactInfo, content });
+}
+
+function renderFaq({ faqs, isDemo, contactInfo }) {
+    const content = `
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">คำถามที่พบบ่อย (FAQ)</h1><p class="mb-0 opacity-85">รวมคำถาม-คำตอบเกี่ยวกับการสมัครเรียน หลักสูตร และการเรียนการสอน</p></div></section>
+<section class="py-5"><div class="container" style="max-width: 900px;">
+    <div class="accordion" id="faqAccordion">
+        ${faqs.map((f, idx) => `
+        <div class="accordion-item mb-3 border rounded-3 overflow-hidden shadow-sm">
+            <h2 class="accordion-header">
+                <button class="accordion-button ${idx === 0 ? '' : 'collapsed'} fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq${Number(f.id)}">
+                    <span class="badge cd-badge-category me-2">${e(f.category)}</span> ${e(f.question)}
+                </button>
+            </h2>
+            <div id="faq${Number(f.id)}" class="accordion-collapse collapse ${idx === 0 ? 'show' : ''}" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary">${nl2br(e(f.answer))}</div>
+            </div>
+        </div>`).join('')}
+    </div>
+</div></section>`;
+    return publicLayout({ title: 'คำถามที่พบบ่อย', activePath: '/faq', isDemo, contactInfo, content });
+}
+
+function renderContact({ msg, type, isDemo, contactInfo }) {
     const alertHtml = msg ? `<div class="alert alert-${e(type || 'info')} alert-dismissible fade show rounded-3">${e(msg)}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>` : '';
     const content = `
-<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">ติดต่อ${e(SITE_NAME)}</h1><p class="mb-0 opacity-85">สอบถามข้อมูลหลักสูตร การรับสมัคร หรือติดต่อประสานงาน</p></div></section>
+<section class="cd-page-header"><div class="container"><h1 class="fw-bold mb-1">ติดต่อเรา</h1><p class="mb-0 opacity-85">ที่อยู่ ช่องทางติดต่อ แผนที่ตั้ง และแบบฟอร์มสอบถาม</p></div></section>
 <section class="py-5"><div class="container">
     ${alertHtml}
-    <div class="row g-4">
+    <div class="row g-4 mb-4">
         <div class="col-lg-5"><div class="cd-card p-4 h-100"><h4 class="fw-bold text-primary mb-4">ข้อมูลการติดต่อ</h4>
             <div class="d-grid gap-3">
-                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-geo-alt-fill"></i></span><div><div class="fw-semibold">ที่อยู่แผนก</div><div class="small text-muted">${e(DEPT_ADDRESS)}</div></div></div>
-                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-telephone-fill"></i></span><div><div class="fw-semibold">โทรศัพท์</div><div class="small text-muted">${e(DEPT_PHONE)}</div></div></div>
-                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-envelope-fill"></i></span><div><div class="fw-semibold">อีเมล</div><div class="small text-muted">${e(DEPT_EMAIL)}</div></div></div>
+                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-geo-alt-fill"></i></span><div><div class="fw-semibold">ที่อยู่แผนก</div><div class="small text-muted">${e(contactInfo.address)}</div></div></div>
+                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-telephone-fill"></i></span><div><div class="fw-semibold">โทรศัพท์</div><div class="small text-muted">${e(contactInfo.phone)}</div></div></div>
+                <div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-envelope-fill"></i></span><div><div class="fw-semibold">อีเมล</div><div class="small text-muted">${e(contactInfo.email)}</div></div></div>
+                ${contactInfo.other_channels ? `<div class="d-flex gap-3"><span class="cd-icon-box flex-shrink-0"><i class="bi bi-share-fill"></i></span><div><div class="fw-semibold">ช่องทางติดต่ออื่นๆ</div><div class="small text-muted">${e(contactInfo.other_channels)}</div></div></div>` : ''}
             </div>
         </div></div>
         <div class="col-lg-7"><div class="cd-card p-4"><h4 class="fw-bold text-primary mb-3">ส่งข้อความถึงแผนก</h4>
             <form action="/contact" method="POST" class="needs-validation" novalidate>
                 <div class="row g-3">
-                    <div class="col-md-6"><label class="form-label fw-semibold">ชื่อ-นามสกุล <span class="text-danger">*</span></label><input type="text" name="sender_name" class="form-control" required></div>
-                    <div class="col-md-6"><label class="form-label fw-semibold">อีเมล <span class="text-danger">*</span></label><input type="email" name="sender_email" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label fw-semibold">ชื่อ-นามสกุล *</label><input type="text" name="sender_name" class="form-control" required></div>
+                    <div class="col-md-6"><label class="form-label fw-semibold">อีเมล *</label><input type="email" name="sender_email" class="form-control" required></div>
                     <div class="col-md-6"><label class="form-label fw-semibold">เบอร์โทรศัพท์</label><input type="text" name="phone" class="form-control"></div>
-                    <div class="col-md-6"><label class="form-label fw-semibold">หัวข้อติดต่อ <span class="text-danger">*</span></label><input type="text" name="subject" class="form-control" required></div>
-                    <div class="col-12"><label class="form-label fw-semibold">ข้อความ <span class="text-danger">*</span></label><textarea name="message" rows="5" class="form-control" required></textarea></div>
+                    <div class="col-md-6"><label class="form-label fw-semibold">หัวข้อติดต่อ *</label><input type="text" name="subject" class="form-control" required></div>
+                    <div class="col-12"><label class="form-label fw-semibold">ข้อความ *</label><textarea name="message" rows="4" class="form-control" required></textarea></div>
                     <div class="col-12"><button type="submit" class="btn btn-cd-accent"><i class="bi bi-send-fill me-2"></i>ส่งข้อความ</button></div>
                 </div>
             </form>
         </div></div>
     </div>
+    <div class="cd-card p-3">
+        <h5 class="fw-bold text-primary mb-3 px-2"><i class="bi bi-map me-2"></i>แผนที่ตั้งแผนก</h5>
+        <div class="ratio ratio-21x9 rounded-3 overflow-hidden">
+            <iframe src="${e(contactInfo.map_embed_url)}" style="border:0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
 </div></section>`;
-    return publicLayout({ title: 'ติดต่อแผนก', activePath: '/contact', isDemo, content });
+    return publicLayout({ title: 'ติดต่อเรา', activePath: '/contact', isDemo, contactInfo, content });
 }
 
 function adminLayout({ title, activePath, admin, msg, type, content }) {
     const items = [
         { href: '/admin', icon: 'bi-speedometer2', label: 'Dashboard' },
-        { href: '/admin/news', icon: 'bi-newspaper', label: 'จัดการข่าวสาร' },
-        { href: '/admin/teachers', icon: 'bi-people', label: 'จัดการครูผู้สอน' },
+        { href: '/admin/news', icon: 'bi-newspaper', label: 'จัดการข่าวประชาสัมพันธ์' },
+        { href: '/admin/teachers', icon: 'bi-people', label: 'จัดการบุคลากร (10)' },
         { href: '/admin/curriculum', icon: 'bi-journal-bookmark', label: 'จัดการหลักสูตร' },
-        { href: '/admin/contacts', icon: 'bi-envelope-paper', label: 'ข้อความติดต่อ' },
+        { href: '/admin/activities', icon: 'bi-images', label: 'จัดการกิจกรรม/อัลบั้ม' },
+        { href: '/admin/banners', icon: 'bi-easel', label: 'จัดการแบนเนอร์' },
+        { href: '/admin/contact-info', icon: 'bi-geo-alt', label: 'จัดการข้อมูลติดต่อ' },
+        { href: '/admin/faqs', icon: 'bi-question-circle', label: 'จัดการคำถาม FAQ' },
+        { href: '/admin/admins', icon: 'bi-person-gear', label: 'จัดการบัญชีผู้ดูแล' },
     ];
     return `<!DOCTYPE html>
 <html lang="th">
@@ -358,7 +468,7 @@ function adminLayout({ title, activePath, admin, msg, type, content }) {
             <span class="cd-brand-badge"><i class="bi bi-shield-check"></i></span>
             <div><div class="fw-bold lh-1">Admin Panel</div><small class="text-warning">${e(SITE_NAME)}</small></div>
         </a>
-        <ul class="nav flex-column flex-grow-1">
+        <ul class="nav flex-column flex-grow-1 small">
             ${items.map(i => `<li class="nav-item"><a class="nav-link ${activePath === i.href ? 'active' : ''}" href="${i.href}"><i class="bi ${i.icon} me-2"></i>${i.label}</a></li>`).join('')}
         </ul>
         <hr class="border-light border-opacity-25">
@@ -406,6 +516,10 @@ function renderAdminLogin({ msg, error }) {
 </div></body></html>`;
 }
 
+function nl2br(str) {
+    return str.replace(/\n/g, '<br>');
+}
+
 module.exports = {
     renderHome,
     renderAbout,
@@ -413,6 +527,8 @@ module.exports = {
     renderTeachers,
     renderNews,
     renderNewsDetail,
+    renderGallery,
+    renderFaq,
     renderContact,
     adminLayout,
     renderAdminLogin,
