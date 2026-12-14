@@ -1,0 +1,18 @@
+@media (max-width: 991.98px) {
+    .cd-hero {
+        min-height: 340px;
+        padding: 3.2rem 0 4.2rem;
+    }
+    .cd-stats-float {
+        margin-top: -1.8rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cd-page-header {
+        padding: 1.8rem 0;
+    }
+    .cd-section-title {
+        font-size: 1.25rem;
+    }
+}
