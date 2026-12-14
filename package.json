@@ -1,0 +1,7 @@
+{
+  "name": "computer-department-website",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}
