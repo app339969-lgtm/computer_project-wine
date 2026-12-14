@@ -2,18 +2,26 @@ const mysql = require('mysql2/promise');
 
 let pool = null;
 let lastDbError = null;
+let schemaReady = false;
+let schemaPromise = null;
+
+function shouldUseSsl(host, port) {
+    if (process.env.DB_SSL === 'false') return false;
+    if (process.env.DB_SSL === 'true' || Number(port) === 4000) return true;
+    return /tidbcloud\.com|aivencloud\.com|psdb\.cloud/i.test(host);
+}
 
 function getPool() {
     if (pool) return pool;
 
-    const host = process.env.DB_HOST || '';
+    const host = (process.env.DB_HOST || '').trim();
     const port = Number(process.env.DB_PORT || 3306);
-    const database = process.env.DB_NAME || '';
-    const user = process.env.DB_USER || '';
+    const database = (process.env.DB_NAME || '').trim();
+    const user = (process.env.DB_USER || '').trim();
     const password = process.env.DB_PASS || '';
 
     if (!host || !database || !user) {
-        lastDbError = 'Demo Mode: ยังไม่ได้ตั้งค่า Environment Variables สำหรับ MySQL';
+        lastDbError = 'ยังไม่ได้ตั้งค่า Environment Variables สำหรับ MySQL (DB_HOST, DB_NAME, DB_USER, DB_PASS)';
         return null;
     }
 
@@ -28,8 +36,8 @@ function getPool() {
         charset: 'utf8mb4',
     };
 
-    if (process.env.DB_SSL === 'true') {
-        config.ssl = { rejectUnauthorized: false };
+    if (shouldUseSsl(host, port)) {
+        config.ssl = { minVersion: 'TLSv1.2', rejectUnauthorized: true };
     }
 
     pool = mysql.createPool(config);
@@ -108,9 +116,239 @@ const demoStore = {
     ],
 };
 
+const DDL_STATEMENTS = [
+    `CREATE TABLE IF NOT EXISTS admins (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        username VARCHAR(50) NOT NULL UNIQUE,
+        password_hash VARCHAR(255) NOT NULL,
+        full_name VARCHAR(120) NOT NULL,
+        email VARCHAR(120) NOT NULL,
+        role VARCHAR(40) NOT NULL DEFAULT 'admin',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS department_info (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        dept_name VARCHAR(180) NOT NULL,
+        intro TEXT NOT NULL,
+        history TEXT NOT NULL,
+        vision TEXT NOT NULL,
+        mission TEXT NOT NULL,
+        philosophy TEXT NOT NULL,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS teachers (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        full_name VARCHAR(150) NOT NULL,
+        position VARCHAR(120) NOT NULL,
+        specialty VARCHAR(200) NOT NULL,
+        education VARCHAR(200) DEFAULT '',
+        email VARCHAR(120) DEFAULT '',
+        phone VARCHAR(40) DEFAULT '',
+        photo_url VARCHAR(255) DEFAULT '',
+        display_order INT DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS curriculum (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        code VARCHAR(30) NOT NULL,
+        title VARCHAR(180) NOT NULL,
+        level VARCHAR(60) NOT NULL,
+        duration VARCHAR(60) NOT NULL,
+        description TEXT NOT NULL,
+        subjects_summary TEXT NOT NULL,
+        eligibility TEXT NOT NULL,
+        coordinator_id INT UNSIGNED NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS news (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        slug VARCHAR(255) NOT NULL UNIQUE,
+        category VARCHAR(80) NOT NULL DEFAULT 'ข่าวประกาศ',
+        summary TEXT NOT NULL,
+        content LONGTEXT NOT NULL,
+        image_url VARCHAR(255) DEFAULT '',
+        is_published TINYINT(1) NOT NULL DEFAULT 1,
+        views INT UNSIGNED NOT NULL DEFAULT 0,
+        author_id INT UNSIGNED NULL,
+        published_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS activities (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(200) NOT NULL,
+        description TEXT NOT NULL,
+        activity_date DATE NOT NULL,
+        cover_url VARCHAR(255) DEFAULT '',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS activity_images (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        activity_id INT UNSIGNED NOT NULL,
+        image_url VARCHAR(255) NOT NULL,
+        caption VARCHAR(200) DEFAULT ''
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS banners (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(180) NOT NULL,
+        subtitle VARCHAR(255) DEFAULT '',
+        image_url VARCHAR(255) NOT NULL,
+        link_url VARCHAR(255) DEFAULT '',
+        display_order INT DEFAULT 0
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS contact_info (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        address TEXT NOT NULL,
+        phone VARCHAR(60) NOT NULL,
+        email VARCHAR(120) NOT NULL,
+        map_embed_url TEXT NOT NULL,
+        other_channels TEXT DEFAULT ''
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS contacts (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        sender_name VARCHAR(120) NOT NULL,
+        sender_email VARCHAR(120) NOT NULL,
+        phone VARCHAR(30) DEFAULT '',
+        subject VARCHAR(200) NOT NULL,
+        message TEXT NOT NULL,
+        is_read TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+    `CREATE TABLE IF NOT EXISTS faqs (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        category VARCHAR(80) NOT NULL DEFAULT 'การสมัครเรียน',
+        question VARCHAR(255) NOT NULL,
+        answer TEXT NOT NULL,
+        display_order INT DEFAULT 0
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+];
+
+async function ensureSchema() {
+    if (schemaReady) return true;
+    const db = getPool();
+    if (!db) return false;
+    if (schemaPromise) return schemaPromise;
+
+    schemaPromise = (async () => {
+        try {
+            for (const ddl of DDL_STATEMENTS) {
+                await db.query(ddl);
+            }
+
+            const [adminCount] = await db.query('SELECT COUNT(*) AS cnt FROM admins');
+            if ((adminCount[0]?.cnt || 0) === 0) {
+                const a = demoStore.admins[0];
+                await db.execute(
+                    'INSERT IGNORE INTO admins (id, username, password_hash, full_name, email, role) VALUES (?, ?, ?, ?, ?, ?)',
+                    [a.id, a.username, a.password_hash, a.full_name, a.email, a.role]
+                );
+            }
+
+            const [deptCount] = await db.query('SELECT COUNT(*) AS cnt FROM department_info');
+            if ((deptCount[0]?.cnt || 0) === 0) {
+                const di = demoStore.departmentInfo;
+                await db.execute(
+                    'INSERT IGNORE INTO department_info (id, dept_name, intro, history, vision, mission, philosophy) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                    [di.id, di.dept_name, di.intro, di.history, di.vision, di.mission, di.philosophy]
+                );
+            }
+
+            const [teacherCount] = await db.query('SELECT COUNT(*) AS cnt FROM teachers');
+            if ((teacherCount[0]?.cnt || 0) === 0) {
+                for (const t of demoStore.teachers) {
+                    await db.execute(
+                        'INSERT IGNORE INTO teachers (id, full_name, position, specialty, education, email, phone, photo_url, display_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                        [t.id, t.full_name, t.position, t.specialty, t.education, t.email, t.phone, t.photo_url, t.display_order]
+                    );
+                }
+            }
+
+            const [currCount] = await db.query('SELECT COUNT(*) AS cnt FROM curriculum');
+            if ((currCount[0]?.cnt || 0) === 0) {
+                for (const c of demoStore.curriculum) {
+                    await db.execute(
+                        'INSERT IGNORE INTO curriculum (id, code, title, level, duration, description, subjects_summary, eligibility, coordinator_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                        [c.id, c.code, c.title, c.level, c.duration, c.description, c.subjects_summary, c.eligibility, c.coordinator_id]
+                    );
+                }
+            }
+
+            const [newsCount] = await db.query('SELECT COUNT(*) AS cnt FROM news');
+            if ((newsCount[0]?.cnt || 0) === 0) {
+                for (const n of demoStore.news) {
+                    await db.execute(
+                        'INSERT IGNORE INTO news (id, title, slug, category, summary, content, image_url, is_published, views, author_id, published_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())',
+                        [n.id, n.title, n.slug, n.category, n.summary, n.content, n.image_url, n.is_published, n.views, n.author_id]
+                    );
+                }
+            }
+
+            const [bannerCount] = await db.query('SELECT COUNT(*) AS cnt FROM banners');
+            if ((bannerCount[0]?.cnt || 0) === 0) {
+                for (const b of demoStore.banners) {
+                    await db.execute(
+                        'INSERT IGNORE INTO banners (id, title, subtitle, image_url, link_url, display_order) VALUES (?, ?, ?, ?, ?, ?)',
+                        [b.id, b.title, b.subtitle, b.image_url, b.link_url, b.display_order]
+                    );
+                }
+            }
+
+            const [actCount] = await db.query('SELECT COUNT(*) AS cnt FROM activities');
+            if ((actCount[0]?.cnt || 0) === 0) {
+                for (const act of demoStore.activities) {
+                    await db.execute(
+                        'INSERT IGNORE INTO activities (id, title, description, activity_date, cover_url) VALUES (?, ?, ?, ?, ?)',
+                        [act.id, act.title, act.description, act.activity_date, act.cover_url]
+                    );
+                }
+                for (const img of demoStore.activityImages) {
+                    await db.execute(
+                        'INSERT IGNORE INTO activity_images (id, activity_id, image_url, caption) VALUES (?, ?, ?, ?)',
+                        [img.id, img.activity_id, img.image_url, img.caption]
+                    );
+                }
+            }
+
+            const [ciCount] = await db.query('SELECT COUNT(*) AS cnt FROM contact_info');
+            if ((ciCount[0]?.cnt || 0) === 0) {
+                const ci = demoStore.contactInfo;
+                await db.execute(
+                    'INSERT IGNORE INTO contact_info (id, address, phone, email, map_embed_url, other_channels) VALUES (?, ?, ?, ?, ?, ?)',
+                    [ci.id, ci.address, ci.phone, ci.email, ci.map_embed_url, ci.other_channels]
+                );
+            }
+
+            const [faqCount] = await db.query('SELECT COUNT(*) AS cnt FROM faqs');
+            if ((faqCount[0]?.cnt || 0) === 0) {
+                for (const f of demoStore.faqs) {
+                    await db.execute(
+                        'INSERT IGNORE INTO faqs (id, category, question, answer, display_order) VALUES (?, ?, ?, ?, ?)',
+                        [f.id, f.category, f.question, f.answer, f.display_order]
+                    );
+                }
+            }
+
+            schemaReady = true;
+            lastDbError = null;
+            return true;
+        } catch (err) {
+            lastDbError = err.message;
+            return false;
+        } finally {
+            schemaPromise = null;
+        }
+    })();
+
+    return schemaPromise;
+}
+
 async function query(sql, params = []) {
     const db = getPool();
     if (!db) return null;
+    await ensureSchema();
     try {
         const [rows] = await db.execute(sql, params);
         lastDbError = null;
@@ -123,7 +361,9 @@ async function query(sql, params = []) {
 
 module.exports = {
     getPool,
+    ensureSchema,
     query,
     demoStore,
+    isSchemaReady: () => schemaReady,
     getLastDbError: () => lastDbError,
 };

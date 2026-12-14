@@ -549,4 +549,17 @@ app.post('/admin/admins', sec.requireAdmin, async (req, res) => {
     res.redirect('/admin/admins');
 });
 
+app.get('/db-status', async (req, res) => {
+    const ready = await db.ensureSchema();
+    const err = db.getLastDbError();
+    res.json({
+        connected: Boolean(ready && !err),
+        mode: ready && !err ? 'MySQL (Production)' : 'Demo Mode',
+        hostConfigured: Boolean(process.env.DB_HOST),
+        databaseConfigured: Boolean(process.env.DB_NAME),
+        schemaReady: db.isSchemaReady(),
+        error: err || null,
+    });
+});
+
 module.exports = app;
