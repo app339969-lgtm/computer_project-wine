@@ -1,65 +1,73 @@
 /* ============================================================================
-   Computer Department Website - Modern Blue & Yellow Theme
+   Computer Department Website - Refined Modern Academic UI (Blue & Gold)
    ============================================================================ */
 
 :root {
-    --cd-primary: #0d3b66;       /* Deep Royal Blue */
-    --cd-primary-light: #1a5490; /* Medium Blue */
-    --cd-primary-dark: #082744;  /* Navy Blue */
-    --cd-accent: #f4b400;        /* Warm Academic Yellow */
-    --cd-accent-hover: #dca000;
-    --cd-accent-soft: #fff8e1;
-    --cd-bg: #f5f7fb;
+    --cd-primary: #0f3d6e;
+    --cd-primary-light: #1e5aa0;
+    --cd-primary-dark: #092442;
+    --cd-accent: #f5b700;
+    --cd-accent-hover: #dfa600;
+    --cd-accent-soft: #fef9e7;
+    --cd-bg: #f8fafc;
     --cd-surface: #ffffff;
     --cd-text: #1e293b;
     --cd-muted: #64748b;
-    --cd-border: #e2e8f0;
+    --cd-border: #e6edf5;
 }
 
 body {
     font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
     background-color: var(--cd-bg);
     color: var(--cd-text);
-    line-height: 1.7;
+    line-height: 1.65;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
 main {
     flex: 1 0 auto;
 }
 
-/* Navbar */
+/* Navbar - Compact, single-line & glassmorphic */
 .cd-navbar {
-    background: linear-gradient(135deg, var(--cd-primary-dark) 0%, var(--cd-primary) 100%);
-    box-shadow: 0 4px 20px rgba(13, 59, 102, 0.18);
+    background: rgba(9, 36, 66, 0.96);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 16px rgba(9, 36, 66, 0.12);
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
 }
 
 .cd-navbar .navbar-brand {
     font-weight: 700;
-    letter-spacing: 0.2px;
+    font-size: 1rem;
+    white-space: nowrap;
 }
 
 .cd-brand-badge {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
-    background-color: var(--cd-accent);
+    background: linear-gradient(135deg, var(--cd-accent) 0%, #ffd54f 100%);
     color: var(--cd-primary-dark);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .cd-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.85);
     font-weight: 500;
-    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+    padding: 0.42rem 0.68rem;
     border-radius: 8px;
-    transition: all 0.2s ease;
+    white-space: nowrap;
+    transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .cd-navbar .nav-link:hover,
@@ -75,7 +83,7 @@ main {
     font-weight: 600;
     border: none;
     border-radius: 10px;
-    padding: 0.6rem 1.35rem;
+    padding: 0.55rem 1.25rem;
     transition: all 0.2s ease;
 }
 
@@ -91,7 +99,7 @@ main {
     font-weight: 600;
     border: none;
     border-radius: 10px;
-    padding: 0.6rem 1.35rem;
+    padding: 0.55rem 1.25rem;
     transition: all 0.2s ease;
 }
 
@@ -100,88 +108,110 @@ main {
     color: #fff;
 }
 
-/* Hero Section */
+/* Hero Section - Balanced & Crisp */
 .cd-hero {
-    background: linear-gradient(135deg, var(--cd-primary-dark) 0%, var(--cd-primary) 55%, var(--cd-primary-light) 100%);
     color: #fff;
     position: relative;
-    overflow: hidden;
-    padding: 5rem 0 4.5rem;
-}
-
-.cd-hero::after {
-    content: "";
-    position: absolute;
-    right: -120px;
-    top: -120px;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(244, 180, 0, 0.22) 0%, rgba(244, 180, 0, 0) 70%);
-    pointer-events: none;
+    padding: 4.5rem 0 5.5rem;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
 }
 
 .cd-hero-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    background: rgba(244, 180, 0, 0.16);
-    border: 1px solid rgba(244, 180, 0, 0.45);
-    color: #ffd54f;
-    padding: 0.35rem 0.9rem;
+    gap: 0.4rem;
+    background: rgba(245, 183, 0, 0.16);
+    border: 1px solid rgba(245, 183, 0, 0.4);
+    color: #ffe082;
+    padding: 0.3rem 0.85rem;
     border-radius: 999px;
-    font-size: 0.875rem;
+    font-size: 0.82rem;
     font-weight: 600;
+}
+
+/* Floating Stats Bar */
+.cd-stats-float {
+    margin-top: -2.6rem;
+    position: relative;
+    z-index: 5;
+}
+
+.cd-stats-box {
+    background: #fff;
+    border: 1px solid var(--cd-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
 }
 
 .cd-page-header {
     background: linear-gradient(135deg, var(--cd-primary-dark) 0%, var(--cd-primary) 100%);
     color: #fff;
-    padding: 3rem 0;
-    border-bottom: 4px solid var(--cd-accent);
+    padding: 2.5rem 0;
+    border-bottom: 3px solid var(--cd-accent);
 }
 
 /* Cards */
 .cd-card {
     background: var(--cd-surface);
     border: 1px solid var(--cd-border);
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
     overflow: hidden;
 }
 
 .cd-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(13, 59, 102, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 61, 110, 0.08);
 }
 
 .cd-card-img {
-    height: 210px;
+    height: 190px;
     object-fit: cover;
     width: 100%;
     background-color: #e2e8f0;
 }
 
-.cd-teacher-img {
-    height: 260px;
+/* Compact Teacher Card Avatar */
+.cd-teacher-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
     object-fit: cover;
-    width: 100%;
-    background-color: #e2e8f0;
+    border: 3px solid var(--cd-accent);
+    box-shadow: 0 4px 12px rgba(15, 61, 110, 0.12);
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .cd-badge-category {
     background-color: var(--cd-accent-soft);
     color: #9a6700;
     font-weight: 600;
-    border: 1px solid rgba(244, 180, 0, 0.35);
+    font-size: 0.75rem;
+    border: 1px solid rgba(245, 183, 0, 0.35);
 }
 
 .cd-section-title {
     font-weight: 700;
+    font-size: 1.5rem;
     color: var(--cd-primary-dark);
     position: relative;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.5rem;
 }
 
 .cd-section-title::after {
@@ -189,34 +219,35 @@ main {
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 56px;
-    height: 4px;
+    width: 48px;
+    height: 3.5px;
     border-radius: 2px;
     background-color: var(--cd-accent);
 }
 
 .cd-icon-box {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: rgba(13, 59, 102, 0.08);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(15, 61, 110, 0.08);
     color: var(--cd-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
 }
 
 /* Footer */
 .cd-footer {
     background-color: var(--cd-primary-dark);
-    color: rgba(255, 255, 255, 0.85);
-    border-top: 4px solid var(--cd-accent);
+    color: rgba(255, 255, 255, 0.82);
+    border-top: 3px solid var(--cd-accent);
 }
 
 .cd-footer a {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.78);
     text-decoration: none;
+    transition: color 0.15s ease;
 }
 
 .cd-footer a:hover {
@@ -231,21 +262,22 @@ main {
 }
 
 .admin-sidebar .nav-link {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.82);
     border-radius: 10px;
-    padding: 0.65rem 1rem;
-    margin-bottom: 0.35rem;
+    padding: 0.55rem 0.9rem;
+    margin-bottom: 0.25rem;
     font-weight: 500;
+    font-size: 0.9rem;
 }
 
 .admin-sidebar .nav-link:hover,
 .admin-sidebar .nav-link.active {
-    background-color: rgba(244, 180, 0, 0.18);
+    background-color: rgba(245, 183, 0, 0.18);
     color: var(--cd-accent);
 }
 
 .admin-stat-card {
-    border: none;
-    border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--cd-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
