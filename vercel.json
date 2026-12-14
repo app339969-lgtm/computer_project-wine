@@ -1,19 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.php": {
-      "runtime": "vercel-php@0.9.0",
-      "includeFiles": "{*.php,admin/**,backend/**,config/**,includes/**}"
-    }
-  },
-  "routes": [
+  "rewrites": [
     {
-      "src": "^/assets/(.*)$",
-      "dest": "/assets/$1"
-    },
-    {
-      "src": "^/(.*)$",
-      "dest": "/api/index.php"
+      "source": "/((?!assets/).*)",
+      "destination": "/api/index.js"
     }
   ]
 }
