@@ -197,9 +197,9 @@ INSERT INTO gallery_images (image_id, gallery_id, image_path, caption) VALUES
 ON DUPLICATE KEY UPDATE image_path = VALUES(image_path);
 
 INSERT INTO banners (banner_id, title, image, link, status, sort_order) VALUES
-(1, 'ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์', 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80', 'curriculum.php', 'active', 1),
-(2, 'เปิดรับสมัครนักศึกษาใหม่ ปวช. / ปวส.', 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80', 'news.php', 'active', 2)
-ON DUPLICATE KEY UPDATE title = VALUES(title);
+(1, 'ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์', 'assets/images/banner/main-banner.jpg', 'curriculum.php', 'active', 1),
+(2, 'เปิดรับสมัครนักศึกษาใหม่ ปวช. / ปวส.', 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80', 'news.php', 'inactive', 2)
+ON DUPLICATE KEY UPDATE title = VALUES(title), image = VALUES(image), status = VALUES(status);
 
 INSERT INTO faqs (faq_id, question, answer, sort_order) VALUES
 (1, 'สามารถสมัครเรียนระดับ ปวช. และ ปวส. ได้ในช่วงเวลาใด?', 'เปิดรับสมัครรอบโควตาตั้งแต่เดือนพฤศจิกายน–มกราคม และรอบปกติเดือนกุมภาพันธ์–เมษายนของทุกปี', 1),

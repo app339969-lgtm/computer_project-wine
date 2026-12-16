@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/functions.php';
 $pageTitle = 'หน้าแรก';
 $pdo = getDB();
 
-$banners = $pdo->query("SELECT * FROM banners WHERE status = 'active' ORDER BY sort_order ASC, banner_id ASC")->fetchAll();
+$banner = $pdo->query("SELECT * FROM banners WHERE status = 'active' ORDER BY sort_order ASC, banner_id ASC LIMIT 1")->fetch();
 $dept = $pdo->query('SELECT * FROM department_info LIMIT 1')->fetch() ?: [];
 $latestNews = $pdo->query(
     "SELECT n.*, c.category_name, a.full_name AS author_name
@@ -30,49 +30,27 @@ $stats = [
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<section id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-    <div class="carousel-inner">
-        <?php if (empty($banners)): ?>
-            <div class="carousel-item active">
-                <div class="cd-hero" style="background: linear-gradient(105deg, #0e284b 0%, #173D70 100%);">
-                    <div class="container">
-                        <div class="col-lg-7">
-                            <span class="cd-hero-pill mb-3"><i class="fa-solid fa-star"></i> <?= e($dept['department_name'] ?? SITE_NAME) ?></span>
-                            <h1 class="display-6 fw-bold mb-3">ยินดีต้อนรับสู่<?= e($dept['department_name'] ?? SITE_NAME) ?></h1>
-                            <p class="fs-6 opacity-90 mb-4"><?= e($dept['philosophy'] ?? '') ?></p>
-                            <a href="<?= e(url('curriculum.php')) ?>" class="btn btn-cd-yellow">ดูหลักสูตร</a>
-                        </div>
-                    </div>
-                </div>
+<?php
+$bannerBg = $banner ? image_src($banner['image']) : url('assets/images/banner/main-banner.jpg');
+$bannerTitle = $banner['title'] ?? ('ยินดีต้อนรับสู่' . ($dept['department_name'] ?? SITE_NAME));
+$bannerLink = !empty($banner['link']) ? image_src($banner['link']) : url('curriculum.php');
+?>
+<section class="cd-hero" style="background: linear-gradient(90deg, rgba(14,40,75,0.52) 0%, rgba(14,40,75,0.18) 55%, rgba(14,40,75,0) 100%), url('<?= e($bannerBg) ?>') right center / cover no-repeat;">
+    <div class="container">
+        <div class="col-lg-7">
+            <span class="cd-hero-pill mb-3"><i class="fa-solid fa-star"></i> <?= e($dept['department_name'] ?? SITE_NAME) ?></span>
+            <h1 class="display-6 fw-bold mb-3"><?= e($bannerTitle) ?></h1>
+            <p class="fs-6 opacity-90 mb-4"><?= e($dept['philosophy'] ?? '') ?></p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="<?= e($bannerLink) ?>" class="btn btn-cd-yellow">
+                    <i class="fa-solid fa-book-open me-2"></i>ดูรายละเอียด
+                </a>
+                <a href="<?= e(url('contact.php')) ?>" class="btn btn-outline-light rounded-3">
+                    <i class="fa-solid fa-comments me-2"></i>ติดต่อเรา
+                </a>
             </div>
-        <?php else: ?>
-            <?php foreach ($banners as $idx => $b): ?>
-                <div class="carousel-item <?= $idx === 0 ? 'active' : '' ?>">
-                    <div class="cd-hero" style="background: linear-gradient(105deg, rgba(14,40,75,0.92) 0%, rgba(23,61,112,0.78) 65%, rgba(23,61,112,0.65) 100%), url('<?= e(image_src($b['image'])) ?>') center/cover no-repeat;">
-                        <div class="container">
-                            <div class="col-lg-7">
-                                <span class="cd-hero-pill mb-3"><i class="fa-solid fa-star"></i> <?= e($dept['department_name'] ?? SITE_NAME) ?></span>
-                                <h1 class="display-6 fw-bold mb-3"><?= e($b['title']) ?></h1>
-                                <p class="fs-6 opacity-90 mb-4"><?= e($dept['philosophy'] ?? '') ?></p>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <a href="<?= e($b['link'] ? image_src($b['link']) : url('curriculum.php')) ?>" class="btn btn-cd-yellow">
-                                        <i class="fa-solid fa-book-open me-2"></i>ดูรายละเอียด
-                                    </a>
-                                    <a href="<?= e(url('contact.php')) ?>" class="btn btn-outline-light rounded-3">
-                                        <i class="fa-solid fa-comments me-2"></i>ติดต่อเรา
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
+        </div>
     </div>
-    <?php if (count($banners) > 1): ?>
-        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
-    <?php endif; ?>
 </section>
 
 <section class="cd-stats-float">
