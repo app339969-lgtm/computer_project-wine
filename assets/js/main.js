@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Bootstrap validation
     document.querySelectorAll('.needs-validation').forEach((form) => {
         form.addEventListener('submit', (event) => {
             if (!form.checkValidity()) {
@@ -8,4 +9,64 @@ document.addEventListener('DOMContentLoaded', () => {
             form.classList.add('was-validated');
         }, false);
     });
+
+    // Navbar scroll shadow & Back-to-top visibility
+    const navbar = document.querySelector('.cd-navbar');
+    const backToTop = document.getElementById('cdBackToTop');
+    const onScroll = () => {
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
+        if (backToTop) backToTop.classList.toggle('show', window.scrollY > 280);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // Scroll Reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .cd-card');
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach((el) => {
+            if (!el.classList.contains('reveal')) el.classList.add('reveal');
+            io.observe(el);
+        });
+    } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Animated Stat Counters
+    const counters = document.querySelectorAll('[data-count]');
+    if (counters.length > 0 && 'IntersectionObserver' in window) {
+        const countIo = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-count') || '0', 10);
+                const duration = 900;
+                const start = performance.now();
+                const step = (now) => {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = String(Math.round(target * eased));
+                    if (progress < 1) requestAnimationFrame(step);
+                };
+                requestAnimationFrame(step);
+                countIo.unobserve(el);
+            });
+        }, { threshold: 0.3 });
+
+        counters.forEach((c) => countIo.observe(c));
+    }
 });

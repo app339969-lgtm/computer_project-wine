@@ -37,7 +37,7 @@ $bannerLink = !empty($banner['link']) ? image_src($banner['link']) : url('curric
 ?>
 <section class="cd-hero" style="background: url('<?= e($bannerBg) ?>') right center / cover no-repeat;">
     <div class="container">
-        <div class="col-lg-7" style="text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);">
+        <div class="col-lg-7 cd-hero-animate" style="text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);">
             <span class="cd-hero-pill mb-3"><i class="fa-solid fa-star"></i> <?= e($dept['department_name'] ?? SITE_NAME) ?></span>
             <h1 class="display-6 fw-bold mb-3"><?= e($bannerTitle) ?></h1>
             <p class="fs-6 opacity-90 mb-4"><?= e($dept['philosophy'] ?? '') ?></p>
@@ -53,14 +53,14 @@ $bannerLink = !empty($banner['link']) ? image_src($banner['link']) : url('curric
     </div>
 </section>
 
-<section class="cd-stats-float">
+<section class="cd-stats-float reveal">
     <div class="container">
         <div class="cd-stats-box py-3 px-4">
             <div class="row g-3 text-center align-items-center">
-                <div class="col-6 col-md-3"><div class="fs-3 fw-bold text-cd-blue lh-1"><?= $stats['news'] ?></div><div class="small text-muted mt-1">ข่าวประชาสัมพันธ์</div></div>
-                <div class="col-6 col-md-3"><div class="fs-3 fw-bold text-cd-blue lh-1"><?= $stats['teachers'] ?></div><div class="small text-muted mt-1">บุคลากรและครู</div></div>
-                <div class="col-6 col-md-3"><div class="fs-3 fw-bold text-cd-blue lh-1"><?= $stats['curriculum'] ?></div><div class="small text-muted mt-1">หลักสูตรเปิดสอน</div></div>
-                <div class="col-6 col-md-3"><div class="fs-3 fw-bold text-cd-blue lh-1"><?= $stats['gallery'] ?></div><div class="small text-muted mt-1">อัลบั้มกิจกรรม</div></div>
+                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['news'] ?>"><?= $stats['news'] ?></div><div class="small text-muted mt-1">ข่าวประชาสัมพันธ์</div></div></div>
+                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['teachers'] ?>"><?= $stats['teachers'] ?></div><div class="small text-muted mt-1">บุคลากรและครู</div></div></div>
+                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['curriculum'] ?>"><?= $stats['curriculum'] ?></div><div class="small text-muted mt-1">หลักสูตรเปิดสอน</div></div></div>
+                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['gallery'] ?>"><?= $stats['gallery'] ?></div><div class="small text-muted mt-1">อัลบั้มกิจกรรม</div></div></div>
             </div>
         </div>
     </div>
