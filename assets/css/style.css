@@ -104,10 +104,11 @@ main {
 
 .cd-hero {
     color: #fff;
-    padding: 4.5rem 0 5.5rem;
-    min-height: 410px;
+    padding: 3rem 0 4rem;
+    min-height: 330px;
     display: flex;
     align-items: center;
+    image-rendering: -webkit-optimize-contrast;
 }
 
 .cd-hero-pill {

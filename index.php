@@ -35,9 +35,9 @@ $bannerBg = $banner ? image_src($banner['image']) : url('assets/images/banner/ma
 $bannerTitle = $banner['title'] ?? ('ยินดีต้อนรับสู่' . ($dept['department_name'] ?? SITE_NAME));
 $bannerLink = !empty($banner['link']) ? image_src($banner['link']) : url('curriculum.php');
 ?>
-<section class="cd-hero" style="background: linear-gradient(90deg, rgba(14,40,75,0.52) 0%, rgba(14,40,75,0.18) 55%, rgba(14,40,75,0) 100%), url('<?= e($bannerBg) ?>') right center / cover no-repeat;">
+<section class="cd-hero" style="background: url('<?= e($bannerBg) ?>') right center / cover no-repeat;">
     <div class="container">
-        <div class="col-lg-7">
+        <div class="col-lg-7" style="text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);">
             <span class="cd-hero-pill mb-3"><i class="fa-solid fa-star"></i> <?= e($dept['department_name'] ?? SITE_NAME) ?></span>
             <h1 class="display-6 fw-bold mb-3"><?= e($bannerTitle) ?></h1>
             <p class="fs-6 opacity-90 mb-4"><?= e($dept['philosophy'] ?? '') ?></p>
