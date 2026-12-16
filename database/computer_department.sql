@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS teachers (
     teacher_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(150) NOT NULL,
     position VARCHAR(120) NOT NULL,
+    specialty VARCHAR(255) DEFAULT '',
     education VARCHAR(200) DEFAULT '',
     biography TEXT DEFAULT NULL,
     image VARCHAR(255) DEFAULT '',
@@ -153,18 +154,18 @@ INSERT INTO categories (category_id, category_name, description) VALUES
 (4, 'ข่าวสารจากแผนก', 'ผลงานนักศึกษา รางวัล และข่าวสารทั่วไป')
 ON DUPLICATE KEY UPDATE category_name = VALUES(category_name);
 
-INSERT INTO teachers (teacher_id, full_name, position, education, biography, image, email, phone) VALUES
-(1, 'อ.ดร.สมชาย ใจดี', 'หัวหน้าแผนกวิชาคอมพิวเตอร์', 'ปร.ด. วิทยาการคอมพิวเตอร์', 'ผู้เชี่ยวชาญด้านวิศวกรรมซอฟต์แวร์ ระบบฐานข้อมูล และ Cloud Computing ประสบการณ์สอนกว่า 15 ปี', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80', 'somchai@compdept.ac.th', '02-123-4567 ต่อ 101'),
-(2, 'อ.วิภาวรรณ ศรีสุข', 'รองหัวหน้าแผนก / อาจารย์ประจำ', 'วท.ม. เทคโนโลยีสารสนเทศ', 'เชี่ยวชาญการพัฒนาเว็บแอปพลิเคชัน PHP, MySQL, JavaScript และ UI/UX Design', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80', 'wipawan@compdept.ac.th', '02-123-4567 ต่อ 102'),
-(3, 'อ.กิตติพงษ์ รักเรียน', 'อาจารย์ประจำสาขาเครือข่าย', 'วศ.ม. วิศวกรรมคอมพิวเตอร์', 'อาจารย์ที่ปรึกษาชมรมเครือข่ายและความปลอดภัยไซเบอร์ Linux Server และ Cisco Networking', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80', 'kittipong@compdept.ac.th', '02-123-4567 ต่อ 103'),
-(4, 'อ.ณัฐธิดา วงศ์คำ', 'อาจารย์ประจำสาขาฐานข้อมูล', 'วท.ม. วิทยาการข้อมูล', 'เชี่ยวชาญการออกแบบฐานข้อมูลเชิงสัมพันธ์ Data Analytics และ Business Intelligence', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80', 'natthida@compdept.ac.th', '02-123-4567 ต่อ 104'),
-(5, 'อ.ธนากร มั่นคง', 'อาจารย์ประจำสาขา IoT', 'วศ.ม. วิศวกรรมไฟฟ้าและคอมพิวเตอร์', 'ผู้ดูแลห้องปฏิบัติการ IoT, Embedded Systems และ Microcontrollers', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80', 'thanakorn@compdept.ac.th', '02-123-4567 ต่อ 105'),
-(6, 'อ.ปิยะนุช แก้วใส', 'อาจารย์ประจำสาขามัลติมีเดีย', 'ศศ.ม. คอมพิวเตอร์กราฟิก', 'ผู้สอนรายวิชาออกแบบกราฟิก 3D Animation และ Motion Graphics', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80', 'piyanuch@compdept.ac.th', '02-123-4567 ต่อ 106'),
-(7, 'อ.ศุภชัย เจริญผล', 'อาจารย์ประจำสาขาซอฟต์แวร์', 'วท.ม. วิศวกรรมซอฟต์แวร์', 'เชี่ยวชาญการพัฒนา Mobile Application (Flutter & Android) และ API', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80', 'supachai@compdept.ac.th', '02-123-4567 ต่อ 107'),
-(8, 'อ.อรวรรณ สุขใจ', 'อาจารย์ประจำสาขาคอมพิวเตอร์ธุรกิจ', 'บธ.ม. ระบบสารสนเทศ', 'ผู้สอนระบบสารสนเทศเพื่อการจัดการ E-Commerce และ Digital Marketing', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80', 'orawan@compdept.ac.th', '02-123-4567 ต่อ 108'),
-(9, 'อ.ปฐมพงศ์ ภูมิใจ', 'อาจารย์ประจำสาขา AI', 'วท.ม. ปัญญาประดิษฐ์', 'วิจัยและสอนด้าน Machine Learning, Python Programming และ Computer Vision', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80', 'pathompong@compdept.ac.th', '02-123-4567 ต่อ 109'),
-(10, 'อ.กมลชนก ทองดี', 'อาจารย์ประจำและแนะแนวอาชีพ', 'ค.อ.ม. คอมพิวเตอร์ศึกษา', 'ผู้รับผิดชอบงานฝึกประสบการณ์วิชาชีพ Software Testing และ Agile Project Management', 'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80', 'kamonchanok@compdept.ac.th', '02-123-4567 ต่อ 110')
-ON DUPLICATE KEY UPDATE full_name = VALUES(full_name);
+INSERT INTO teachers (teacher_id, full_name, position, specialty, education, biography, image, email, phone) VALUES
+(1, 'อ.ดร.สมชาย ใจดี', 'หัวหน้าแผนกวิชาคอมพิวเตอร์', 'วิศวกรรมซอฟต์แวร์, ระบบฐานข้อมูล และ Cloud Computing', 'ปร.ด. วิทยาการคอมพิวเตอร์', 'ผู้เชี่ยวชาญด้านวิศวกรรมซอฟต์แวร์ ระบบฐานข้อมูล และ Cloud Computing ประสบการณ์สอนกว่า 15 ปี', 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80', 'somchai@compdept.ac.th', '02-123-4567 ต่อ 101'),
+(2, 'อ.วิภาวรรณ ศรีสุข', 'รองหัวหน้าแผนก / อาจารย์ประจำ', 'การพัฒนาเว็บแอปพลิเคชัน (PHP, MySQL, JS) และ UI/UX Design', 'วท.ม. เทคโนโลยีสารสนเทศ', 'เชี่ยวชาญการพัฒนาเว็บแอปพลิเคชัน PHP, MySQL, JavaScript และ UI/UX Design', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80', 'wipawan@compdept.ac.th', '02-123-4567 ต่อ 102'),
+(3, 'อ.กิตติพงษ์ รักเรียน', 'อาจารย์ประจำสาขาเครือข่าย', 'ระบบเครือข่ายคอมพิวเตอร์, Linux Server และ Cybersecurity', 'วศ.ม. วิศวกรรมคอมพิวเตอร์', 'อาจารย์ที่ปรึกษาชมรมเครือข่ายและความปลอดภัยไซเบอร์ Linux Server และ Cisco Networking', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80', 'kittipong@compdept.ac.th', '02-123-4567 ต่อ 103'),
+(4, 'อ.ณัฐธิดา วงศ์คำ', 'อาจารย์ประจำสาขาฐานข้อมูล', 'การออกแบบฐานข้อมูล, Data Analytics และ Business Intelligence', 'วท.ม. วิทยาการข้อมูล', 'เชี่ยวชาญการออกแบบฐานข้อมูลเชิงสัมพันธ์ Data Analytics และ Business Intelligence', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80', 'natthida@compdept.ac.th', '02-123-4567 ต่อ 104'),
+(5, 'อ.ธนากร มั่นคง', 'อาจารย์ประจำสาขา IoT', 'ระบบสมองกลฝังตัว, IoT และ Microcontrollers', 'วศ.ม. วิศวกรรมไฟฟ้าและคอมพิวเตอร์', 'ผู้ดูแลห้องปฏิบัติการ IoT, Embedded Systems และ Microcontrollers', 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80', 'thanakorn@compdept.ac.th', '02-123-4567 ต่อ 105'),
+(6, 'อ.ปิยะนุช แก้วใส', 'อาจารย์ประจำสาขามัลติมีเดีย', 'ออกแบบกราฟิก, 3D Animation และ Motion Graphics', 'ศศ.ม. คอมพิวเตอร์กราฟิก', 'ผู้สอนรายวิชาออกแบบกราฟิก 3D Animation และ Motion Graphics', 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&q=80', 'piyanuch@compdept.ac.th', '02-123-4567 ต่อ 106'),
+(7, 'อ.ศุภชัย เจริญผล', 'อาจารย์ประจำสาขาซอฟต์แวร์', 'พัฒนาแอปพลิเคชันมือถือ (Flutter, Android) และ REST API', 'วท.ม. วิศวกรรมซอฟต์แวร์', 'เชี่ยวชาญการพัฒนา Mobile Application (Flutter & Android) และ API', 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80', 'supachai@compdept.ac.th', '02-123-4567 ต่อ 107'),
+(8, 'อ.อรวรรณ สุขใจ', 'อาจารย์ประจำสาขาคอมพิวเตอร์ธุรกิจ', 'ระบบสารสนเทศธุรกิจ, E-Commerce และ Digital Marketing', 'บธ.ม. ระบบสารสนเทศ', 'ผู้สอนระบบสารสนเทศเพื่อการจัดการ E-Commerce และ Digital Marketing', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80', 'orawan@compdept.ac.th', '02-123-4567 ต่อ 108'),
+(9, 'อ.ปฐมพงศ์ ภูมิใจ', 'อาจารย์ประจำสาขา AI', 'ปัญญาประดิษฐ์ (AI), Python และ Computer Vision', 'วท.ม. ปัญญาประดิษฐ์', 'วิจัยและสอนด้าน Machine Learning, Python Programming และ Computer Vision', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80', 'pathompong@compdept.ac.th', '02-123-4567 ต่อ 109'),
+(10, 'อ.กมลชนก ทองดี', 'อาจารย์ประจำและแนะแนวอาชีพ', 'Software Testing (QA) และ Agile Project Management', 'ค.อ.ม. คอมพิวเตอร์ศึกษา', 'ผู้รับผิดชอบงานฝึกประสบการณ์วิชาชีพ Software Testing และ Agile Project Management', 'https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&q=80', 'kamonchanok@compdept.ac.th', '02-123-4567 ต่อ 110')
+ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), specialty = VALUES(specialty);
 
 INSERT INTO curriculum (curriculum_id, curriculum_name, education_level, description, duration, admission_info) VALUES
 (1, 'สาขาวิชาเทคโนโลยีสารสนเทศ (ปวช.)', 'ปวช.', 'มุ่งเน้นการสร้างพื้นฐานด้านคอมพิวเตอร์ การเขียนโปรแกรมเบื้องต้น การพัฒนาเว็บไซต์ด้วย HTML/CSS/PHP ระบบฐานข้อมูล และเครือข่ายคอมพิวเตอร์', '3 ปี', 'สำเร็จการศึกษาระดับมัธยมศึกษาตอนต้น (ม.3) หรือเทียบเท่า'),

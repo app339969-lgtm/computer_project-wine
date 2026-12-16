@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $pageTitle = 'บุคลากร';
 $pdo = getDB();
-$teachers = $pdo->query('SELECT teacher_id, full_name, position, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
+$teachers = $pdo->query('SELECT teacher_id, full_name, position, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -24,13 +24,19 @@ require_once __DIR__ . '/includes/header.php';
             <?php foreach ($teachers as $t): ?>
                 <div class="col-sm-6 col-lg-4 col-xl-3">
                     <a href="<?= e(url('teacher_detail.php?id=' . (int) $t['teacher_id'])) ?>" class="text-decoration-none text-dark">
-                        <div class="cd-card p-4 h-100 text-center d-flex flex-column align-items-center justify-content-center">
+                        <div class="cd-card p-4 h-100 text-center d-flex flex-column align-items-center">
                             <div class="mb-3">
                                 <img src="<?= e(image_src($t['image'], 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80')) ?>"
                                      alt="<?= e($t['full_name']) ?>" class="cd-teacher-avatar">
                             </div>
                             <h6 class="fw-bold mb-1 text-cd-blue"><?= e($t['full_name']) ?></h6>
-                            <div class="text-muted small"><?= e($t['position']) ?></div>
+                            <div class="text-muted small mb-2"><?= e($t['position']) ?></div>
+                            <?php if (!empty($t['specialty'])): ?>
+                                <div class="mt-auto pt-2 border-top w-100">
+                                    <span class="badge cd-badge-category mb-1">ด้านที่ถนัด</span>
+                                    <p class="text-secondary mb-0 line-clamp-2" style="font-size:0.78rem;"><?= e($t['specialty']) ?></p>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </a>
                 </div>
