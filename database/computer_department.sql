@@ -134,11 +134,11 @@ CREATE TABLE IF NOT EXISTS department_info (
 -- Seed Data (Default Admin: username = "admin", password = "password")
 -- ============================================================================
 INSERT INTO admins (admin_id, username, password, full_name, role) VALUES
-(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'ผู้ดูแลระบบ แผนกวิชาคอมพิวเตอร์', 'Super Admin')
+(1, 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'ผู้ดูแลระบบ แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง', 'Super Admin')
 ON DUPLICATE KEY UPDATE username = VALUES(username);
 
 INSERT INTO department_info (department_id, department_name, history, vision, mission, philosophy, logo) VALUES
-(1, 'แผนกวิชาคอมพิวเตอร์',
+(1, 'แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง',
  'แผนกวิชาคอมพิวเตอร์ก่อตั้งขึ้นเพื่อพัฒนากำลังคนด้านเทคโนโลยีสารสนเทศและคอมพิวเตอร์อย่างครบวงจร ทั้งภาคทฤษฎีและภาคปฏิบัติในห้องปฏิบัติการที่ทันสมัย มีความร่วมมือกับสถานประกอบการชั้นนำเพื่อให้นักศึกษาพร้อมทำงานจริงทันทีหลังสำเร็จการศึกษา',
  'เป็นผู้นำในการผลิตกำลังคนด้านเทคโนโลยีดิจิทัลและนวัตกรรมซอฟต์แวร์ที่มีคุณภาพ มีคุณธรรม และพร้อมแข่งขันในระดับสากล',
  '1. จัดการเรียนการสอนที่ทันสมัยสอดคล้องกับอุตสาหกรรมไอที\n2. ส่งเสริมโครงงานและทักษะวิชาชีพ\n3. พัฒนาห้องปฏิบัติการและคณาจารย์อย่างต่อเนื่อง\n4. บริการวิชาการด้านไอทีแก่ชุมชนและสถานประกอบการ',
@@ -197,7 +197,7 @@ INSERT INTO gallery_images (image_id, gallery_id, image_path, caption) VALUES
 ON DUPLICATE KEY UPDATE image_path = VALUES(image_path);
 
 INSERT INTO banners (banner_id, title, image, link, status, sort_order) VALUES
-(1, 'ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์', 'assets/images/banner/main-banner.jpg', 'curriculum.php', 'active', 1),
+(1, 'ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง', 'assets/images/banner/main-banner.jpg', 'curriculum.php', 'active', 1),
 (2, 'เปิดรับสมัครนักศึกษาใหม่ ปวช. / ปวส.', 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&q=80', 'news.php', 'inactive', 2)
 ON DUPLICATE KEY UPDATE title = VALUES(title), image = VALUES(image), status = VALUES(status);
 
@@ -208,5 +208,5 @@ INSERT INTO faqs (faq_id, question, answer, sort_order) VALUES
 ON DUPLICATE KEY UPDATE question = VALUES(question);
 
 INSERT INTO contacts (contact_id, address, phone, email, facebook, line, map_url) VALUES
-(1, 'อาคารเทคโนโลยีสารสนเทศ ชั้น 2 วิทยาลัยเทคนิคตัวอย่าง 123 ถ.พหลโยธิน กรุงเทพฯ 10900', '02-123-4567', 'computer@college.ac.th', 'https://facebook.com', '@compdept', 'https://www.google.com/maps?q=Bangkok&output=embed')
+(1, 'แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง อ.นางรอง จ.บุรีรัมย์ 31110', '044-631-555', 'computer@nangrong.ac.th', 'https://facebook.com', '@compdept', 'https://www.google.com/maps?q=Nangrong+Technical+College&output=embed')
 ON DUPLICATE KEY UPDATE phone = VALUES(phone);

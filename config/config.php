@@ -22,8 +22,8 @@ if ($docRoot !== '' && str_starts_with($appRoot, $docRoot)) {
 }
 define('BASE_URL', $basePath);
 
-define('SITE_NAME', 'แผนกวิชาคอมพิวเตอร์');
-define('SITE_SUBTITLE', 'Computer Department');
+define('SITE_NAME', 'แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง');
+define('SITE_SUBTITLE', 'Nangrong Technical College');
 define('UPLOAD_PATH', ROOT_PATH . '/uploads');
 define('MAX_UPLOAD_SIZE', 3 * 1024 * 1024); // 3 MB
 define('ALLOWED_IMAGE_MIMES', [
