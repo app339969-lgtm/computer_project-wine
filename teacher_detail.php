@@ -32,7 +32,7 @@ require_once __DIR__ . '/includes/header.php';
                 <div class="mb-3"><span class="badge cd-badge-category fs-6 px-3 py-2"><?= e($teacher['position']) ?></span></div>
                 <?php if (!empty($teacher['specialty'])): ?>
                     <div class="bg-light rounded-3 p-3 text-start mt-3">
-                        <div class="fw-semibold small text-cd-blue mb-1"><i class="fa-solid fa-star text-cd-yellow me-1"></i>ด้านที่ถนัดและเชี่ยวชาญ</div>
+                        <div class="fw-semibold small text-cd-blue mb-1"><i class="fa-solid fa-star text-cd-yellow me-1"></i>ด้าน</div>
                         <div class="small text-secondary"><?= e($teacher['specialty']) ?></div>
                     </div>
                 <?php endif; ?>

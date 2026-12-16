@@ -33,7 +33,7 @@ require_once __DIR__ . '/includes/header.php';
                             <div class="text-muted small mb-2"><?= e($t['position']) ?></div>
                             <?php if (!empty($t['specialty'])): ?>
                                 <div class="mt-auto pt-2 border-top w-100">
-                                    <span class="badge cd-badge-category mb-1">ด้านที่ถนัด</span>
+                                    <span class="badge cd-badge-category mb-1">ด้าน</span>
                                     <p class="text-secondary mb-0 line-clamp-2" style="font-size:0.78rem;"><?= e($t['specialty']) ?></p>
                                 </div>
                             <?php endif; ?>

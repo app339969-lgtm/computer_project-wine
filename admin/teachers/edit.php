@@ -55,7 +55,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?= csrf_field() ?>
         <div class="mb-3"><label class="form-label fw-semibold small">ชื่อ-นามสกุล *</label><input type="text" name="full_name" class="form-control" required value="<?= e($t['full_name']) ?>"></div>
         <div class="mb-3"><label class="form-label fw-semibold small">ตำแหน่ง *</label><input type="text" name="position" class="form-control" required value="<?= e($t['position']) ?>"></div>
-        <div class="mb-3"><label class="form-label fw-semibold small">ด้านที่ถนัดและเก่ง</label><input type="text" name="specialty" class="form-control" value="<?= e($t['specialty'] ?? '') ?>"></div>
+        <div class="mb-3"><label class="form-label fw-semibold small">ด้าน</label><input type="text" name="specialty" class="form-control" value="<?= e($t['specialty'] ?? '') ?>"></div>
         <div class="mb-3">
             <label class="form-label fw-semibold small">อัปโหลดรูปภาพใหม่</label>
             <input type="file" name="image_file" accept="image/*" class="form-control" data-preview-target="#previewTeacher">

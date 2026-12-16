@@ -19,7 +19,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="cd-card p-4">
     <div class="table-responsive">
         <table class="table table-hover align-middle small mb-0">
-            <thead><tr><th style="width:72px;">รูป</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>ด้านที่ถนัดและเก่ง</th><th class="text-end">จัดการ</th></tr></thead>
+            <thead><tr><th style="width:72px;">รูป</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>ด้าน</th><th class="text-end">จัดการ</th></tr></thead>
             <tbody>
                 <?php foreach ($teachers as $t): ?>
                     <tr>
