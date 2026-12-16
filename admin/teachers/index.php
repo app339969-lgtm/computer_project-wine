@@ -6,7 +6,7 @@ require_login();
 
 $adminTitle = 'จัดการข้อมูลบุคลากรและครูผู้สอน';
 $adminActive = 'teachers';
-$teachers = getDB()->query('SELECT * FROM teachers ORDER BY teacher_id ASC')->fetchAll();
+$teachers = getDB()->query('SELECT teacher_id, full_name, position, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -19,14 +19,16 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="cd-card p-4">
     <div class="table-responsive">
         <table class="table table-hover align-middle small mb-0">
-            <thead><tr><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>วุฒิการศึกษา</th><th>ติดต่อ</th><th class="text-end">จัดการ</th></tr></thead>
+            <thead><tr><th style="width:72px;">รูป</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th class="text-end">จัดการ</th></tr></thead>
             <tbody>
                 <?php foreach ($teachers as $t): ?>
                     <tr>
+                        <td>
+                            <img src="<?= e(image_src($t['image'], 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80')) ?>"
+                                 alt="<?= e($t['full_name']) ?>" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;">
+                        </td>
                         <td class="fw-semibold"><?= e($t['full_name']) ?></td>
                         <td><?= e($t['position']) ?></td>
-                        <td><?= e($t['education']) ?></td>
-                        <td><?= e($t['email']) ?><div class="text-muted"><?= e($t['phone']) ?></div></td>
                         <td class="text-end">
                             <a href="<?= e(url('admin/teachers/edit.php?id=' . (int) $t['teacher_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
                             <form action="<?= e(url('admin/teachers/delete.php')) ?>" method="POST" class="d-inline" onsubmit="return confirm('ยืนยันการลบข้อมูลครูท่านนี้?');">

@@ -6,7 +6,7 @@ require_login();
 
 $pdo = getDB();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
-$stmt = $pdo->prepare('SELECT * FROM teachers WHERE teacher_id = :id LIMIT 1');
+$stmt = $pdo->prepare('SELECT teacher_id, full_name, position, image FROM teachers WHERE teacher_id = :id LIMIT 1');
 $stmt->execute([':id' => $id]);
 $t = $stmt->fetch();
 if (!$t) {
@@ -21,10 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $fullName = trim($_POST['full_name'] ?? '');
         $position = trim($_POST['position'] ?? '');
-        $education = trim($_POST['education'] ?? '');
-        $biography = trim($_POST['biography'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $phone = trim($_POST['phone'] ?? '');
         $imageUrl = trim($_POST['image_url'] ?? $t['image']);
 
         if ($fullName === '' || $position === '') {
@@ -35,11 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = $upload['error'];
             } else {
                 $upd = $pdo->prepare(
-                    'UPDATE teachers SET full_name=:name, position=:pos, education=:edu, biography=:bio, image=:img, email=:email, phone=:phone WHERE teacher_id=:id'
+                    'UPDATE teachers SET full_name=:name, position=:pos, image=:img WHERE teacher_id=:id'
                 );
                 $upd->execute([
-                    ':name' => $fullName, ':pos' => $position, ':edu' => $education,
-                    ':bio' => $biography, ':img' => $upload['path'], ':email' => $email, ':phone' => $phone, ':id' => $id,
+                    ':name' => $fullName, ':pos' => $position, ':img' => $upload['path'], ':id' => $id,
                 ]);
                 set_flash('success', 'แก้ไขข้อมูลบุคลากรเรียบร้อยแล้ว');
                 redirect('admin/teachers/index.php');
@@ -53,20 +48,12 @@ $adminActive = 'teachers';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="cd-card p-4" style="max-width: 720px;">
+<div class="cd-card p-4" style="max-width: 600px;">
     <?php if ($error !== ''): ?><div class="alert alert-danger small"><?= e($error) ?></div><?php endif; ?>
     <form method="POST" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <div class="mb-3"><label class="form-label fw-semibold small">ชื่อ-นามสกุล *</label><input type="text" name="full_name" class="form-control" required value="<?= e($t['full_name']) ?>"></div>
-        <div class="row g-3 mb-3">
-            <div class="col-md-6"><label class="form-label fw-semibold small">ตำแหน่ง *</label><input type="text" name="position" class="form-control" required value="<?= e($t['position']) ?>"></div>
-            <div class="col-md-6"><label class="form-label fw-semibold small">วุฒิการศึกษา</label><input type="text" name="education" class="form-control" value="<?= e($t['education']) ?>"></div>
-        </div>
-        <div class="mb-3"><label class="form-label fw-semibold small">ประวัติและความเชี่ยวชาญ</label><textarea name="biography" rows="3" class="form-control"><?= e($t['biography']) ?></textarea></div>
-        <div class="row g-3 mb-3">
-            <div class="col-md-6"><label class="form-label fw-semibold small">อีเมล</label><input type="email" name="email" class="form-control" value="<?= e($t['email']) ?>"></div>
-            <div class="col-md-6"><label class="form-label fw-semibold small">เบอร์โทรศัพท์</label><input type="text" name="phone" class="form-control" value="<?= e($t['phone']) ?>"></div>
-        </div>
+        <div class="mb-3"><label class="form-label fw-semibold small">ตำแหน่ง *</label><input type="text" name="position" class="form-control" required value="<?= e($t['position']) ?>"></div>
         <div class="mb-3">
             <label class="form-label fw-semibold small">อัปโหลดรูปภาพใหม่</label>
             <input type="file" name="image_file" accept="image/*" class="form-control" data-preview-target="#previewTeacher">
