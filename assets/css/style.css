@@ -63,16 +63,15 @@ main {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
-    border: 2px solid var(--cd-yellow);
+    background: transparent;
     flex-shrink: 0;
 }
 
 .cd-brand-logo {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transform: scale(1.18);
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 .cd-navbar .nav-link {
