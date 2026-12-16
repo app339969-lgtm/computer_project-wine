@@ -24,6 +24,7 @@ $menu = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($adminTitle) ?> | Admin <?= e(SITE_NAME) ?></title>
+    <link rel="icon" type="image/png" href="<?= e(url('assets/images/logo.png')) ?>">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -35,7 +36,9 @@ $menu = [
     <div class="row">
         <aside class="col-lg-3 col-xl-2 admin-sidebar p-3 d-flex flex-column">
             <a href="<?= e(url('admin/dashboard.php')) ?>" class="d-flex align-items-center gap-2 text-white text-decoration-none mb-4 px-2 pt-2">
-                <span class="cd-brand-badge"><i class="fa-solid fa-shield-halved"></i></span>
+                <span class="cd-brand-logo-wrap">
+                    <img src="<?= e(url('assets/images/logo.png')) ?>" alt="<?= e(SITE_NAME) ?>" class="cd-brand-logo">
+                </span>
                 <div>
                     <div class="fw-bold lh-1">Admin Panel</div>
                     <small class="text-cd-yellow"><?= e(SITE_NAME) ?></small>

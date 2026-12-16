@@ -45,6 +45,7 @@ $flash = get_flash();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>เข้าสู่ระบบผู้ดูแล | <?= e(SITE_NAME) ?></title>
+    <link rel="icon" type="image/png" href="<?= e(url('assets/images/logo.png')) ?>">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
@@ -54,7 +55,9 @@ $flash = get_flash();
 <div class="container" style="max-width: 420px;">
     <div class="cd-card p-4 p-md-5">
         <div class="text-center mb-4">
-            <span class="cd-brand-badge mb-3"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="cd-brand-logo-wrap mx-auto mb-3" style="width: 68px; height: 68px;">
+                <img src="<?= e(url('assets/images/logo.png')) ?>" alt="<?= e(SITE_NAME) ?>" class="cd-brand-logo">
+            </span>
             <h4 class="fw-bold text-cd-blue mb-1">เข้าสู่ระบบผู้ดูแลเว็บไซต์</h4>
             <p class="small text-muted mb-0"><?= e(SITE_NAME) ?></p>
         </div>

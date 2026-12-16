@@ -55,6 +55,26 @@ main {
     flex-shrink: 0;
 }
 
+.cd-brand-logo-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 2px solid var(--cd-yellow);
+    flex-shrink: 0;
+}
+
+.cd-brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+}
+
 .cd-navbar .nav-link {
     color: rgba(255, 255, 255, 0.88);
     font-weight: 500;

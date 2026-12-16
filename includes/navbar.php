@@ -16,7 +16,9 @@ $navLinks = [
 <nav class="navbar navbar-expand-lg navbar-dark cd-navbar sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="<?= e(url('index.php')) ?>">
-            <span class="cd-brand-badge"><i class="fa-solid fa-laptop-code"></i></span>
+            <span class="cd-brand-logo-wrap">
+                <img src="<?= e(url($deptHeader['logo'] ?: 'assets/images/logo.png')) ?>" alt="<?= e($deptHeader['department_name'] ?? SITE_NAME) ?>" class="cd-brand-logo">
+            </span>
             <span>
                 <span class="d-block lh-1"><?= e($deptHeader['department_name'] ?? SITE_NAME) ?></span>
                 <small class="fw-normal text-cd-yellow" style="font-size: 0.68rem;"><?= e(SITE_SUBTITLE) ?></small>

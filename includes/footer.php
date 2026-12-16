@@ -4,7 +4,9 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="cd-brand-badge"><i class="fa-solid fa-laptop-code"></i></span>
+                    <span class="cd-brand-logo-wrap">
+                        <img src="<?= e(url($deptHeader['logo'] ?: 'assets/images/logo.png')) ?>" alt="<?= e($deptHeader['department_name'] ?? SITE_NAME) ?>" class="cd-brand-logo">
+                    </span>
                     <div>
                         <h6 class="mb-0 text-white fw-bold"><?= e($deptHeader['department_name'] ?? SITE_NAME) ?></h6>
                         <small class="text-cd-yellow"><?= e(SITE_SUBTITLE) ?></small>
