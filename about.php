@@ -30,7 +30,11 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
             <div class="col-lg-6">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=900&q=80" alt="ห้องปฏิบัติการคอมพิวเตอร์" class="img-fluid rounded-4 shadow-sm">
+                <div class="cd-card bg-white p-4 text-center">
+                    <img src="<?= e(url('assets/images/department-emblem.jpg')) ?>"
+                         alt="<?= e($dept['department_name'] ?? SITE_NAME) ?>"
+                         class="img-fluid rounded-3" style="max-height: 360px; object-fit: contain;">
+                </div>
             </div>
         </div>
 
