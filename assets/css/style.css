@@ -415,8 +415,68 @@ main {
     padding-left: 4px;
 }
 
+/* About & Curriculum Decorative Motion */
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.cd-float-slow {
+    animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.cd-feature-pill {
+    background: #fff;
+    border: 1px solid var(--cd-border);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 4px 16px rgba(14, 40, 75, 0.05);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cd-feature-pill:hover {
+    transform: translateY(-4px);
+    border-color: var(--cd-yellow);
+    box-shadow: 0 12px 24px rgba(23, 61, 112, 0.1);
+}
+
+.cd-curr-card {
+    border-top: 4px solid var(--cd-blue);
+}
+
+.cd-curr-card.cd-curr-high {
+    border-top-color: var(--cd-yellow);
+}
+
+.cd-filter-btn {
+    border-radius: 999px;
+    padding: 0.45rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border: 1px solid var(--cd-border);
+    background: #fff;
+    color: var(--cd-blue);
+    transition: all 0.2s ease;
+}
+
+.cd-filter-btn:hover,
+.cd-filter-btn.active {
+    background: var(--cd-blue);
+    color: #fff;
+    border-color: var(--cd-blue);
+    box-shadow: 0 4px 12px rgba(23, 61, 112, 0.22);
+}
+
+.cd-curr-item {
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.cd-curr-item.is-hidden {
+    display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .reveal, .cd-hero-animate, .cd-card, .cd-card-img {
+    .reveal, .cd-hero-animate, .cd-card, .cd-card-img, .cd-float-slow {
         animation: none !important;
         transition: none !important;
         opacity: 1 !important;

@@ -69,4 +69,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         counters.forEach((c) => countIo.observe(c));
     }
+
+    // Curriculum level filter tabs
+    const filterBtns = document.querySelectorAll('[data-curr-filter]');
+    const currItems = document.querySelectorAll('.cd-curr-item');
+    if (filterBtns.length > 0 && currItems.length > 0) {
+        filterBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-curr-filter') || 'all';
+                filterBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                currItems.forEach((item) => {
+                    const level = item.getAttribute('data-level') || '';
+                    if (target === 'all' || level === target) {
+                        item.classList.remove('is-hidden');
+                    } else {
+                        item.classList.add('is-hidden');
+                    }
+                });
+            });
+        });
+    }
 });
