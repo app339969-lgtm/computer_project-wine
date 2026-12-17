@@ -246,38 +246,31 @@ html {
 }
 
 .cd-mascot-btn {
-    width: 74px;
-    height: 74px;
+    width: 92px;
+    height: 134px;
     padding: 0;
     border: none;
     background: transparent;
     cursor: pointer;
     animation: mascotFloat 3.4s ease-in-out infinite;
-    filter: drop-shadow(0 8px 16px rgba(14, 40, 75, 0.28));
+    filter: drop-shadow(0 10px 18px rgba(14, 40, 75, 0.28));
     transition: transform 0.25s ease;
 }
 
-.cd-teacher-greeter-avatar {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--cd-yellow);
-    background: #fff;
-    transition: opacity 0.3s ease, transform 0.3s ease;
+.cd-teacher-svg-img {
+    transition: opacity 0.25s ease;
 }
 
-.cd-teacher-greeter-avatar.is-switching {
-    opacity: 0.35;
-    transform: scale(0.92);
+.cd-teacher-svg-img.is-switching {
+    opacity: 0.3;
 }
 
 .cd-mascot-btn:hover {
-    transform: scale(1.08) translateY(-4px);
+    transform: scale(1.06) translateY(-4px);
 }
 
 .cd-mascot-arm {
-    transform-origin: 68px 54px;
+    transform-origin: 62px 66px;
     animation: mascotWave 2.2s ease-in-out infinite;
 }
 
@@ -361,12 +354,12 @@ html {
 
 @media (max-width: 575.98px) {
     .cd-mascot-widget {
-        right: 14px;
+        right: 12px;
         bottom: 72px;
     }
     .cd-mascot-btn {
-        width: 60px;
-        height: 60px;
+        width: 76px;
+        height: 112px;
     }
 }
 

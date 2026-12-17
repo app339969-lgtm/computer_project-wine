@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mascotBubble = document.getElementById('cdMascotBubble');
     const mascotClose = document.getElementById('cdMascotClose');
     const mascotNext = document.getElementById('cdMascotNext');
-    const greeterAvatar = document.getElementById('cdGreeterAvatar');
+    const greeterAvatar = document.getElementById('cdGreeterSvgImg');
     const greeterTag = document.getElementById('cdGreeterTag');
     const greeterName = document.getElementById('cdGreeterName');
     const greeterRole = document.getElementById('cdGreeterRole');
@@ -137,8 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (greeterAvatar) {
             greeterAvatar.classList.add('is-switching');
             setTimeout(() => {
-                greeterAvatar.src = t.image;
-                greeterAvatar.alt = t.full_name;
+                greeterAvatar.setAttribute('href', t.image);
+                greeterAvatar.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', t.image);
                 greeterAvatar.classList.remove('is-switching');
             }, 160);
         }
