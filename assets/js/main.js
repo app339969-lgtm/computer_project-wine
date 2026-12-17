@@ -112,7 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Rotating Teachers Greeter Widget (10 teachers)
+    // Rotating Teachers Greeter Widget (10 teachers) + Draggable Anywhere
+    const mascotWidget = document.querySelector('.cd-mascot-widget');
     const greeterDataEl = document.getElementById('cdTeacherGreeterData');
     const mascotBtn = document.getElementById('cdMascotBtn');
     const mascotBubble = document.getElementById('cdMascotBubble');
@@ -149,16 +150,144 @@ document.addEventListener('DOMContentLoaded', () => {
         if (greeterDetailLink) greeterDetailLink.href = t.detail_url;
     };
 
+    const MASCOT_POS_KEY = 'cd_mascot_pos';
+    let justDragged = false;
+
+    const clampMascotPos = (left, top) => {
+        const w = mascotWidget ? mascotWidget.offsetWidth || 92 : 92;
+        const h = mascotWidget ? mascotWidget.offsetHeight || 134 : 134;
+        const maxLeft = Math.max(8, window.innerWidth - w - 8);
+        const maxTop = Math.max(8, window.innerHeight - h - 8);
+        return {
+            left: Math.min(Math.max(8, left), maxLeft),
+            top: Math.min(Math.max(8, top), maxTop)
+        };
+    };
+
+    const updateBubbleDirection = (left, top) => {
+        if (!mascotBubble) return;
+        mascotBubble.classList.toggle('bubble-left', left < 280);
+        mascotBubble.classList.toggle('bubble-below', top < 280);
+    };
+
+    const applyMascotPos = (left, top) => {
+        if (!mascotWidget) return;
+        const clamped = clampMascotPos(left, top);
+        mascotWidget.style.left = clamped.left + 'px';
+        mascotWidget.style.top = clamped.top + 'px';
+        mascotWidget.style.right = 'auto';
+        mascotWidget.style.bottom = 'auto';
+        updateBubbleDirection(clamped.left, clamped.top);
+        return clamped;
+    };
+
+    if (mascotWidget && mascotBtn) {
+        try {
+            const savedPos = JSON.parse(localStorage.getItem(MASCOT_POS_KEY) || 'null');
+            if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
+                applyMascotPos(savedPos.left, savedPos.top);
+            }
+        } catch {}
+
+        window.addEventListener('resize', () => {
+            if (mascotWidget.style.left && mascotWidget.style.top) {
+                const clamped = applyMascotPos(
+                    parseFloat(mascotWidget.style.left),
+                    parseFloat(mascotWidget.style.top)
+                );
+                if (clamped) {
+                    try { localStorage.setItem(MASCOT_POS_KEY, JSON.stringify(clamped)); } catch {}
+                }
+            }
+        });
+
+        let dragging = false;
+        let hasMoved = false;
+        let startX = 0;
+        let startY = 0;
+        let origLeft = 0;
+        let origTop = 0;
+        let dropTimer = null;
+
+        mascotBtn.addEventListener('pointerdown', (e) => {
+            if (e.button !== undefined && e.button !== 0) return;
+            const rect = mascotWidget.getBoundingClientRect();
+            dragging = true;
+            hasMoved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            origLeft = rect.left;
+            origTop = rect.top;
+            mascotBtn.setPointerCapture(e.pointerId);
+        });
+
+        mascotBtn.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+            if (!hasMoved && Math.hypot(dx, dy) >= 6) {
+                hasMoved = true;
+                mascotWidget.classList.remove('is-dropped');
+                mascotWidget.classList.add('is-dragging');
+                if (mascotBubble && !mascotBubble.classList.contains('is-closed')) {
+                    mascotBubble.classList.add('is-closed');
+                }
+            }
+            if (hasMoved) {
+                applyMascotPos(origLeft + dx, origTop + dy);
+            }
+        });
+
+        const endDrag = (e) => {
+            if (!dragging) return;
+            dragging = false;
+            try {
+                if (mascotBtn.hasPointerCapture(e.pointerId)) {
+                    mascotBtn.releasePointerCapture(e.pointerId);
+                }
+            } catch {}
+
+            if (hasMoved) {
+                justDragged = true;
+                setTimeout(() => { justDragged = false; }, 120);
+                mascotWidget.classList.remove('is-dragging');
+                mascotWidget.classList.add('is-dropped');
+                clearTimeout(dropTimer);
+                dropTimer = setTimeout(() => {
+                    mascotWidget.classList.remove('is-dropped');
+                }, 460);
+
+                const rect = mascotWidget.getBoundingClientRect();
+                const clamped = applyMascotPos(rect.left, rect.top);
+                if (clamped) {
+                    try { localStorage.setItem(MASCOT_POS_KEY, JSON.stringify(clamped)); } catch {}
+                }
+            }
+        };
+
+        mascotBtn.addEventListener('pointerup', endDrag);
+        mascotBtn.addEventListener('pointercancel', endDrag);
+    }
+
     if (teachersList.length > 0 && mascotBtn && mascotBubble) {
         setInterval(() => {
             const isClosed = mascotBubble.classList.contains('is-closed');
-            if (isClosed) {
+            if (isClosed && mascotWidget && !mascotWidget.classList.contains('is-dragging')) {
                 teacherIdx = (teacherIdx + 1) % teachersList.length;
                 renderTeacherGreeter(teacherIdx);
             }
         }, 5000);
 
-        mascotBtn.addEventListener('click', () => {
+        mascotBtn.addEventListener('click', (e) => {
+            if (justDragged) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+            if (mascotWidget) {
+                const rect = mascotWidget.getBoundingClientRect();
+                updateBubbleDirection(rect.left, rect.top);
+            }
             const isClosed = mascotBubble.classList.toggle('is-closed');
             if (!isClosed) {
                 renderTeacherGreeter(teacherIdx);

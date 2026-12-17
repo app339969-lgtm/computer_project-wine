@@ -233,16 +233,16 @@ html {
     box-shadow: 0 -4px 28px rgba(245, 197, 66, 0.16);
 }
 
-/* Animated IT Robot Mascot ("น้องคอมพ์") */
+/* Animated Draggable Teacher Character */
 .cd-mascot-widget {
     position: fixed;
     right: 22px;
     bottom: 76px;
     z-index: 998;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+    width: 92px;
+    height: 134px;
+    user-select: none;
+    touch-action: none;
 }
 
 .cd-mascot-btn {
@@ -251,10 +251,26 @@ html {
     padding: 0;
     border: none;
     background: transparent;
-    cursor: pointer;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
     animation: mascotFloat 3.4s ease-in-out infinite;
     filter: drop-shadow(0 10px 18px rgba(14, 40, 75, 0.28));
     transition: transform 0.25s ease;
+}
+
+.cd-mascot-btn:hover {
+    transform: scale(1.06) translateY(-4px);
+}
+
+.cd-mascot-widget.is-dragging .cd-mascot-btn {
+    cursor: grabbing;
+    animation: mascotStartled 0.22s ease-in-out infinite alternate;
+    filter: drop-shadow(0 18px 26px rgba(14, 40, 75, 0.38));
+}
+
+.cd-mascot-widget.is-dropped .cd-mascot-btn {
+    animation: mascotDrop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .cd-teacher-svg-img {
@@ -265,13 +281,80 @@ html {
     opacity: 0.3;
 }
 
-.cd-mascot-btn:hover {
-    transform: scale(1.06) translateY(-4px);
-}
-
 .cd-mascot-arm {
     transform-origin: 62px 66px;
     animation: mascotWave 2.2s ease-in-out infinite;
+}
+
+.cd-mascot-left-arm {
+    transform-origin: 30px 64px;
+    transition: transform 0.15s ease;
+}
+
+.cd-mascot-legs {
+    transform-origin: 46px 96px;
+}
+
+.cd-mascot-widget.is-dragging .cd-mascot-arm {
+    animation: mascotArmShockR 0.18s ease-in-out infinite alternate;
+}
+
+.cd-mascot-widget.is-dragging .cd-mascot-left-arm {
+    animation: mascotArmShockL 0.18s ease-in-out infinite alternate;
+}
+
+.cd-mascot-widget.is-dragging .cd-mascot-legs {
+    animation: mascotLegsKick 0.2s ease-in-out infinite alternate;
+}
+
+.cd-mascot-shock {
+    position: absolute;
+    top: -14px;
+    left: -18px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.45);
+    opacity: 0;
+    transform: scale(0.5) rotate(-12deg);
+    transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.cd-mascot-widget.is-dragging .cd-mascot-shock {
+    opacity: 1;
+    transform: scale(1.08) rotate(-8deg);
+}
+
+@keyframes mascotStartled {
+    0% { transform: scale(1.08) rotate(-6deg) translateY(-4px); }
+    100% { transform: scale(1.1) rotate(6deg) translateY(-7px); }
+}
+
+@keyframes mascotArmShockR {
+    0% { transform: rotate(-28deg); }
+    100% { transform: rotate(-48deg); }
+}
+
+@keyframes mascotArmShockL {
+    0% { transform: rotate(26deg); }
+    100% { transform: rotate(46deg); }
+}
+
+@keyframes mascotLegsKick {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+}
+
+@keyframes mascotDrop {
+    0% { transform: scale(1.08, 0.92) translateY(-8px); }
+    50% { transform: scale(0.96, 1.04) translateY(2px); }
+    100% { transform: scale(1, 1) translateY(0); }
 }
 
 .cd-mascot-eye {
@@ -285,7 +368,10 @@ html {
 }
 
 .cd-mascot-bubble {
-    width: 260px;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: 0;
+    width: 265px;
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(14px);
     border: 1px solid var(--cd-border);
@@ -295,6 +381,23 @@ html {
     box-shadow: 0 14px 36px rgba(14, 40, 75, 0.18);
     transform-origin: bottom right;
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    z-index: 999;
+}
+
+.cd-mascot-bubble.bubble-left {
+    right: auto;
+    left: 0;
+    transform-origin: bottom left;
+}
+
+.cd-mascot-bubble.bubble-below {
+    bottom: auto;
+    top: calc(100% + 10px);
+    transform-origin: top right;
+}
+
+.cd-mascot-bubble.bubble-left.bubble-below {
+    transform-origin: top left;
 }
 
 .cd-mascot-bubble.is-closed {
