@@ -9,16 +9,18 @@ if (isset($pdo) && $pdo instanceof PDO) {
         'ที่นี่เน้นลงมือปฏิบัติจริง จบแล้วมีงานทำแน่นอน มาเรียนด้วยกันนะครับ/คะ 🚀',
     ];
     foreach ($rows as $idx => $tr) {
-        $nameParts = preg_split('/\s+/u', trim($tr['full_name']));
-        $shortName = $nameParts[1] ?? ($nameParts[0] ?? 'อาจารย์');
+        $cleanName = preg_replace('/^(นางสาว|นาย|นาง|อ\.ดร\.|อ\.|ดร\.|อาจารย์)\s*/u', '', trim($tr['full_name']));
+        $nameParts = preg_split('/\s+/u', trim((string) $cleanName));
+        $firstName = $nameParts[0] ?? 'อาจารย์';
+        $teacherCall = 'อาจารย์' . $firstName;
         $sp = trim((string) ($tr['specialty'] ?? ''));
         $msg = $sp !== ''
-            ? "สวัสดีครับ/ค่ะ {$tr['full_name']} ยินดีต้อนรับ! มาเรียนรู้ด้าน{$sp} และเทคโนโลยีคอมพิวเตอร์กับพวกเราที่วิทยาลัยเทคนิคนางรองนะครับ/คะ 🎓"
+            ? "สวัสดีครับ/ค่ะ {$teacherCall} ยินดีต้อนรับ! มาเรียนรู้ด้าน{$sp} และเทคโนโลยีคอมพิวเตอร์กับพวกเราที่วิทยาลัยเทคนิคนางรองนะครับ/คะ 🎓"
             : $inviteTemplates[$idx % count($inviteTemplates)];
         $greeterTeachers[] = [
             'id'         => (int) $tr['teacher_id'],
-            'full_name'  => $tr['full_name'],
-            'short_name' => $shortName,
+            'full_name'  => 'อาจารย์ ' . trim((string) $cleanName),
+            'short_name' => $teacherCall,
             'position'   => $tr['position'],
             'image'      => image_src($tr['image'], 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'),
             'greeting'   => $msg,
@@ -129,9 +131,9 @@ $firstTeacher = $greeterTeachers[0] ?? null;
                 <path d="M62 66 Q76 54 80 40" stroke="#173D70" stroke-width="9" stroke-linecap="round" fill="none"/>
                 <circle cx="80" cy="39" r="5" fill="#fde68a" stroke="#F5C542" stroke-width="1.5"/>
             </g>
-            <!-- Real Teacher Photo Head -->
+            <!-- Real Teacher Face Head (zoomed to face/head only) -->
             <circle cx="46" cy="30" r="25.5" fill="#ffffff" stroke="#F5C542" stroke-width="3"/>
-            <image id="cdGreeterSvgImg" class="cd-teacher-svg-img" x="22" y="6" width="48" height="48"
+            <image id="cdGreeterSvgImg" class="cd-teacher-svg-img" x="8" y="-2" width="76" height="76"
                    href="<?= e($firstTeacher['image']) ?>" xlink:href="<?= e($firstTeacher['image']) ?>"
                    preserveAspectRatio="xMidYMin slice" clip-path="url(#cdTeacherFaceClip)"/>
         </svg>
