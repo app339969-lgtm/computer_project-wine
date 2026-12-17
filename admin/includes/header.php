@@ -28,8 +28,17 @@ $menu = [
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="<?= e(url('assets/css/style.css?v=2')) ?>" rel="stylesheet">
+    <link href="<?= e(url('assets/css/style.css?v=6')) ?>" rel="stylesheet">
     <link href="<?= e(url('assets/css/admin.css')) ?>" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('cd_theme') || 'light';
+                document.documentElement.setAttribute('data-theme', t);
+                document.documentElement.setAttribute('data-bs-theme', t);
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 <div class="container-fluid">
@@ -63,9 +72,14 @@ $menu = [
         <div class="col-lg-9 col-xl-10 p-4">
             <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                 <h4 class="fw-bold text-cd-blue mb-0"><?= e($adminTitle) ?></h4>
-                <div class="small text-muted">
-                    <i class="fa-solid fa-user-circle me-1 text-cd-blue"></i>
-                    <?= e($adminUser['full_name']) ?> (<?= e($adminUser['role']) ?>)
+                <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="cd-theme-toggle cd-theme-toggle-admin js-theme-toggle" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="small text-muted">
+                        <i class="fa-solid fa-user-circle me-1 text-cd-blue"></i>
+                        <?= e($adminUser['full_name']) ?> (<?= e($adminUser['role']) ?>)
+                    </div>
                 </div>
             </div>
             <?php if ($flash): ?>

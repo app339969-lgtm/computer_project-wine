@@ -16,6 +16,124 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Dark Mode Theme Variables */
+[data-theme="dark"] {
+    --cd-bg: #0b1526;
+    --cd-surface: #132238;
+    --cd-text: #e2e8f0;
+    --cd-muted: #94a3b8;
+    --cd-border: rgba(255, 255, 255, 0.1);
+    --cd-yellow-soft: rgba(245, 197, 66, 0.14);
+}
+
+[data-theme="dark"] body {
+    background-color: var(--cd-bg);
+    background-image: radial-gradient(circle at 12% 18%, rgba(36, 86, 155, 0.18) 0%, transparent 45%),
+                      radial-gradient(circle at 88% 75%, rgba(245, 197, 66, 0.08) 0%, transparent 45%);
+    color: var(--cd-text);
+}
+
+[data-theme="dark"] .cd-stats-box {
+    background: rgba(19, 34, 56, 0.92);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-light {
+    background-color: #162944 !important;
+    color: var(--cd-text) !important;
+}
+
+[data-theme="dark"] .text-cd-blue,
+[data-theme="dark"] .cd-section-title,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+    color: #93c5fd !important;
+}
+
+[data-theme="dark"] .cd-hero h1,
+[data-theme="dark"] .cd-page-header h2,
+[data-theme="dark"] .cd-footer h6,
+[data-theme="dark"] .admin-sidebar h1, [data-theme="dark"] .admin-sidebar div {
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .text-secondary,
+[data-theme="dark"] .text-muted {
+    color: var(--cd-muted) !important;
+}
+
+[data-theme="dark"] .cd-feature-pill,
+[data-theme="dark"] .cd-filter-btn,
+[data-theme="dark"] .accordion-item,
+[data-theme="dark"] .accordion-button,
+[data-theme="dark"] .admin-stat-card {
+    background-color: var(--cd-surface);
+    color: var(--cd-text);
+    border-color: var(--cd-border);
+}
+
+[data-theme="dark"] .cd-filter-btn.active,
+[data-theme="dark"] .cd-filter-btn:hover {
+    background: var(--cd-yellow);
+    color: var(--cd-blue-dark);
+    border-color: var(--cd-yellow);
+}
+
+[data-theme="dark"] .cd-badge-category {
+    color: var(--cd-yellow);
+}
+
+[data-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--cd-text);
+    --bs-table-border-color: var(--cd-border);
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #0e1c30;
+    border-color: var(--cd-border);
+    color: var(--cd-text);
+}
+
+/* Theme Toggle Button */
+.cd-theme-toggle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--cd-yellow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    flex-shrink: 0;
+}
+
+.cd-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: rotate(15deg) scale(1.06);
+}
+
+.cd-theme-toggle-admin {
+    border-color: var(--cd-border);
+    background: rgba(23, 61, 112, 0.08);
+    color: var(--cd-blue);
+}
+
+[data-theme="dark"] .cd-theme-toggle-admin {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--cd-yellow);
+}
+
 body {
     font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
     background-color: var(--cd-bg);
@@ -229,6 +347,19 @@ main {
     border-bottom: 3px solid var(--cd-yellow);
     position: relative;
     overflow: hidden;
+}
+
+.cd-page-header > .container {
+    animation: fadeUpIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main {
+    animation: pageFadeIn 0.45s ease both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .cd-page-header::after {

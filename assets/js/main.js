@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Theme toggle (Light / Dark)
+    const applyThemeIcon = (theme) => {
+        document.querySelectorAll('.js-theme-toggle i').forEach((icon) => {
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        });
+    };
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    applyThemeIcon(currentTheme);
+
+    document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            document.documentElement.setAttribute('data-bs-theme', next);
+            try { localStorage.setItem('cd_theme', next); } catch {}
+            applyThemeIcon(next);
+        });
+    });
+
     // Bootstrap validation
     document.querySelectorAll('.needs-validation').forEach((form) => {
         form.addEventListener('submit', (event) => {
@@ -26,8 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Scroll Reveal animation
-    const revealEls = document.querySelectorAll('.reveal, .cd-card');
+    // Site-wide Staggered Scroll Reveal animation
+    const revealEls = document.querySelectorAll('.reveal, .cd-card, .accordion-item, .cd-section-title, .cd-feature-pill');
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -36,10 +56,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     io.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08 });
 
-        revealEls.forEach((el) => {
+        revealEls.forEach((el, idx) => {
             if (!el.classList.contains('reveal')) el.classList.add('reveal');
+            el.style.transitionDelay = `${(idx % 4) * 0.06}s`;
             io.observe(el);
         });
     } else {

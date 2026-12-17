@@ -1,4 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Theme toggle (Light / Dark)
+    const applyThemeIcon = (theme) => {
+        document.querySelectorAll('.js-theme-toggle i').forEach((icon) => {
+            icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        });
+    };
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    applyThemeIcon(currentTheme);
+
+    document.querySelectorAll('.js-theme-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const next = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            document.documentElement.setAttribute('data-bs-theme', next);
+            try { localStorage.setItem('cd_theme', next); } catch {}
+            applyThemeIcon(next);
+        });
+    });
+
+    // Animate Admin cards on load
+    document.querySelectorAll('.cd-card, .admin-stat-card').forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${(idx % 4) * 0.05}s`;
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+    });
+
+    // Image preview
     document.querySelectorAll('input[type="file"][data-preview-target]').forEach((input) => {
         input.addEventListener('change', (e) => {
             const target = document.querySelector(input.getAttribute('data-preview-target'));

@@ -37,6 +37,11 @@ $navLinks = [
                         </a>
                     </li>
                 <?php endforeach; ?>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                    <button type="button" class="cd-theme-toggle js-theme-toggle" title="สลับโหมดสว่าง/มืด" aria-label="สลับโหมดสว่าง/มืด">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
             </ul>
         </div>
     </div>
