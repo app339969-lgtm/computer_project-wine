@@ -40,7 +40,10 @@ require_once __DIR__ . '/includes/header.php';
                         <?php if (!empty($contact['facebook'])): ?>
                             <div class="d-flex gap-3">
                                 <span class="cd-icon-box flex-shrink-0"><i class="fa-brands fa-facebook-f"></i></span>
-                                <div><div class="fw-semibold small">Facebook</div><div class="small text-muted"><a href="<?= e($contact['facebook']) ?>" target="_blank"><?= e($contact['facebook']) ?></a></div></div>
+                                <div class="min-w-0">
+                                    <div class="fw-semibold small">Facebook</div>
+                                    <div class="small"><a href="<?= e($contact['facebook']) ?>" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-medium text-nowrap">แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง</a></div>
+                                </div>
                             </div>
                         <?php endif; ?>
                         <?php if (!empty($contact['line'])): ?>

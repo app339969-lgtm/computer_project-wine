@@ -209,5 +209,5 @@ INSERT INTO faqs (faq_id, question, answer, sort_order) VALUES
 ON DUPLICATE KEY UPDATE question = VALUES(question);
 
 INSERT INTO contacts (contact_id, address, phone, email, facebook, line, map_url) VALUES
-(1, 'แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง อ.นางรอง จ.บุรีรัมย์ 31110', '044-631-555', 'computer@nangrong.ac.th', 'https://facebook.com', '@compdept', 'https://www.google.com/maps?q=Nangrong+Technical+College&output=embed')
+(1, 'แผนกวิชาคอมพิวเตอร์ วิทยาลัยเทคนิคนางรอง อ.นางรอง จ.บุรีรัมย์ 31110', '044-631-555', 'computer@nangrong.ac.th', 'https://www.facebook.com/profile.php?id=61576007542343&locale=th_TH', '@compdept', 'https://www.google.com/maps?q=Nangrong+Technical+College&output=embed')
 ON DUPLICATE KEY UPDATE phone = VALUES(phone);
