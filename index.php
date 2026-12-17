@@ -57,10 +57,38 @@ $bannerLink = !empty($banner['link']) ? image_src($banner['link']) : url('curric
     <div class="container">
         <div class="cd-stats-box py-3 px-4">
             <div class="row g-3 text-center align-items-center">
-                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['news'] ?>"><?= $stats['news'] ?></div><div class="small text-muted mt-1">ข่าวประชาสัมพันธ์</div></div></div>
-                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['teachers'] ?>"><?= $stats['teachers'] ?></div><div class="small text-muted mt-1">บุคลากรและครู</div></div></div>
-                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['curriculum'] ?>"><?= $stats['curriculum'] ?></div><div class="small text-muted mt-1">หลักสูตรเปิดสอน</div></div></div>
-                <div class="col-6 col-md-3"><div class="cd-stat-item"><div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['gallery'] ?>"><?= $stats['gallery'] ?></div><div class="small text-muted mt-1">อัลบั้มกิจกรรม</div></div></div>
+                <div class="col-6 col-md-3">
+                    <a href="<?= e(url('news.php')) ?>" class="cd-stat-link">
+                        <div class="cd-stat-item">
+                            <div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['news'] ?>"><?= $stats['news'] ?></div>
+                            <div class="small text-muted mt-1">ข่าวประชาสัมพันธ์ <i class="fa-solid fa-arrow-up-right-from-square ms-1 cd-stat-arrow"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="<?= e(url('teachers.php')) ?>" class="cd-stat-link">
+                        <div class="cd-stat-item">
+                            <div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['teachers'] ?>"><?= $stats['teachers'] ?></div>
+                            <div class="small text-muted mt-1">บุคลากรและครู <i class="fa-solid fa-arrow-up-right-from-square ms-1 cd-stat-arrow"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="<?= e(url('curriculum.php')) ?>" class="cd-stat-link">
+                        <div class="cd-stat-item">
+                            <div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['curriculum'] ?>"><?= $stats['curriculum'] ?></div>
+                            <div class="small text-muted mt-1">หลักสูตรเปิดสอน <i class="fa-solid fa-arrow-up-right-from-square ms-1 cd-stat-arrow"></i></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3">
+                    <a href="<?= e(url('gallery.php')) ?>" class="cd-stat-link">
+                        <div class="cd-stat-item">
+                            <div class="fs-3 fw-bold text-cd-blue lh-1" data-count="<?= $stats['gallery'] ?>"><?= $stats['gallery'] ?></div>
+                            <div class="small text-muted mt-1">อัลบั้มกิจกรรม <i class="fa-solid fa-arrow-up-right-from-square ms-1 cd-stat-arrow"></i></div>
+                        </div>
+                    </a>
+                </div>
             </div>
         </div>
     </div>

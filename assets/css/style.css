@@ -191,15 +191,35 @@ main {
     box-shadow: 0 14px 36px rgba(14, 40, 75, 0.1);
 }
 
-.cd-stat-item {
-    transition: transform 0.25s ease;
-    border-radius: 12px;
-    padding: 0.5rem;
+.cd-stat-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
-.cd-stat-item:hover {
+.cd-stat-item {
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 12px;
+    padding: 0.6rem 0.5rem;
+}
+
+.cd-stat-link:hover .cd-stat-item {
     transform: translateY(-4px);
-    background: rgba(23, 61, 112, 0.03);
+    background: rgba(23, 61, 112, 0.06);
+    box-shadow: 0 6px 16px rgba(23, 61, 112, 0.08);
+}
+
+.cd-stat-arrow {
+    font-size: 0.7rem;
+    opacity: 0.45;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cd-stat-link:hover .cd-stat-arrow {
+    opacity: 1;
+    color: var(--cd-blue);
+    transform: translate(2px, -2px);
 }
 
 .cd-page-header {
