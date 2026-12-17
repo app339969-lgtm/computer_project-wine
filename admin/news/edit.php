@@ -25,6 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $categoryId = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT) ?: null;
         $content = trim($_POST['content'] ?? '');
         $status = ($_POST['status'] ?? 'published') === 'draft' ? 'draft' : 'published';
+        $publishedInput = trim($_POST['published_at'] ?? '');
+        $publishedTs = $publishedInput !== '' ? strtotime($publishedInput) : false;
+        $publishedAt = $publishedTs !== false ? date('Y-m-d H:i:s', $publishedTs) : $item['published_at'];
         $imageUrl = trim($_POST['image_url'] ?? $item['image']);
 
         if ($title === '' || $content === '') {
@@ -35,11 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = $upload['error'];
             } else {
                 $upd = $pdo->prepare(
-                    'UPDATE news SET category_id=:cat, title=:title, content=:content, image=:image, status=:status WHERE news_id=:id'
+                    'UPDATE news SET category_id=:cat, title=:title, content=:content, image=:image, status=:status, published_at=:published_at WHERE news_id=:id'
                 );
                 $upd->execute([
                     ':cat' => $categoryId, ':title' => $title, ':content' => $content,
-                    ':image' => $upload['path'], ':status' => $status, ':id' => $id,
+                    ':image' => $upload['path'], ':status' => $status, ':published_at' => $publishedAt, ':id' => $id,
                 ]);
                 set_flash('success', 'แก้ไขข่าวเรียบร้อยแล้ว');
                 redirect('admin/news/index.php');
@@ -62,7 +65,7 @@ require_once __DIR__ . '/../includes/header.php';
             <input type="text" name="title" class="form-control" required value="<?= e($item['title']) ?>">
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <label class="form-label fw-semibold small">หมวดหมู่</label>
                 <select name="category_id" class="form-select">
                     <?php foreach ($categories as $c): ?>
@@ -72,12 +75,17 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <label class="form-label fw-semibold small">สถานะ</label>
                 <select name="status" class="form-select">
                     <option value="published" <?= $item['status'] === 'published' ? 'selected' : '' ?>>เผยแพร่</option>
                     <option value="draft" <?= $item['status'] === 'draft' ? 'selected' : '' ?>>ฉบับร่าง</option>
                 </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">วันที่เผยแพร่</label>
+                <?php $pubVal = !empty($item['published_at']) ? date('Y-m-d\TH:i', strtotime($item['published_at'])) : date('Y-m-d\TH:i'); ?>
+                <input type="datetime-local" name="published_at" class="form-control" value="<?= e($pubVal) ?>">
             </div>
         </div>
         <div class="mb-3">

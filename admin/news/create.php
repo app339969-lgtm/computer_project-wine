@@ -16,6 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $categoryId = filter_input(INPUT_POST, 'category_id', FILTER_VALIDATE_INT) ?: null;
         $content = trim($_POST['content'] ?? '');
         $status = ($_POST['status'] ?? 'published') === 'draft' ? 'draft' : 'published';
+        $publishedInput = trim($_POST['published_at'] ?? '');
+        $publishedTs = $publishedInput !== '' ? strtotime($publishedInput) : false;
+        $publishedAt = $publishedTs !== false ? date('Y-m-d H:i:s', $publishedTs) : date('Y-m-d H:i:s');
         $imageUrl = trim($_POST['image_url'] ?? '');
 
         if ($title === '' || $content === '') {
@@ -27,16 +30,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $stmt = $pdo->prepare(
                     'INSERT INTO news (category_id, title, slug, content, image, author_id, status, published_at)
-                     VALUES (:cat, :title, :slug, :content, :image, :author, :status, NOW())'
+                     VALUES (:cat, :title, :slug, :content, :image, :author, :status, :published_at)'
                 );
                 $stmt->execute([
-                    ':cat'     => $categoryId,
-                    ':title'   => $title,
-                    ':slug'    => make_slug($title),
-                    ':content' => $content,
-                    ':image'   => $upload['path'],
-                    ':author'  => (int) $_SESSION['admin_id'],
-                    ':status'  => $status,
+                    ':cat'          => $categoryId,
+                    ':title'        => $title,
+                    ':slug'         => make_slug($title),
+                    ':content'      => $content,
+                    ':image'        => $upload['path'],
+                    ':author'       => (int) $_SESSION['admin_id'],
+                    ':status'       => $status,
+                    ':published_at' => $publishedAt,
                 ]);
                 set_flash('success', 'เพิ่มข่าวประชาสัมพันธ์เรียบร้อยแล้ว');
                 redirect('admin/news/index.php');
@@ -59,7 +63,7 @@ require_once __DIR__ . '/../includes/header.php';
             <input type="text" name="title" class="form-control" required>
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <label class="form-label fw-semibold small">หมวดหมู่</label>
                 <select name="category_id" class="form-select">
                     <?php foreach ($categories as $c): ?>
@@ -67,12 +71,16 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
                 <label class="form-label fw-semibold small">สถานะ</label>
                 <select name="status" class="form-select">
                     <option value="published">เผยแพร่ทันที</option>
                     <option value="draft">ฉบับร่าง</option>
                 </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold small">วันที่เผยแพร่</label>
+                <input type="datetime-local" name="published_at" class="form-control" value="<?= e(date('Y-m-d\TH:i')) ?>">
             </div>
         </div>
         <div class="mb-3">
