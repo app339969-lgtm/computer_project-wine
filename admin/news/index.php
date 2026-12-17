@@ -38,13 +38,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <td><span class="badge cd-badge-category"><?= e($n['category_name'] ?? '-') ?></span></td>
                         <td><?= $n['status'] === 'published' ? '<span class="badge bg-success">เผยแพร่</span>' : '<span class="badge bg-secondary">ฉบับร่าง</span>' ?></td>
                         <td><?= format_date_th($n['published_at']) ?></td>
-                        <td class="text-end">
-                            <a href="<?= e(url('admin/news/edit.php?id=' . (int) $n['news_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
-                            <form action="<?= e(url('admin/news/delete.php')) ?>" method="POST" class="d-inline" onsubmit="return confirm('ยืนยันการลบข่าวนี้?');">
-                                <?= csrf_field() ?>
-                                <input type="hidden" name="id" value="<?= (int) $n['news_id'] ?>">
-                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <a href="<?= e(url('admin/news/edit.php?id=' . (int) $n['news_id'])) ?>" class="btn btn-sm btn-outline-primary" title="แก้ไข"><i class="fa-solid fa-pen"></i></a>
+                                <form action="<?= e(url('admin/news/delete.php')) ?>" method="POST" class="d-inline js-delete-form" data-item-name="<?= e($n['title']) ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $n['news_id'] ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

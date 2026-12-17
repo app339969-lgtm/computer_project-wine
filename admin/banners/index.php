@@ -26,13 +26,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <td><?= (int) $b['sort_order'] ?></td>
                         <td class="fw-semibold"><?= e($b['title']) ?></td>
                         <td><?= $b['status'] === 'active' ? '<span class="badge bg-success">เปิดใช้งาน</span>' : '<span class="badge bg-secondary">ปิด</span>' ?></td>
-                        <td class="text-end">
-                            <a href="<?= e(url('admin/banners/edit.php?id=' . (int) $b['banner_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
-                            <form action="<?= e(url('admin/banners/delete.php')) ?>" method="POST" class="d-inline" onsubmit="return confirm('ยืนยันการลบแบนเนอร์นี้?');">
-                                <?= csrf_field() ?>
-                                <input type="hidden" name="id" value="<?= (int) $b['banner_id'] ?>">
-                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <a href="<?= e(url('admin/banners/edit.php?id=' . (int) $b['banner_id'])) ?>" class="btn btn-sm btn-outline-primary" title="แก้ไข"><i class="fa-solid fa-pen"></i></a>
+                                <form action="<?= e(url('admin/banners/delete.php')) ?>" method="POST" class="d-inline js-delete-form" data-item-name="<?= e($b['title']) ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $b['banner_id'] ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

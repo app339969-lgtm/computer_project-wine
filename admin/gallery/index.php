@@ -29,13 +29,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <td class="fw-semibold"><?= e($g['title']) ?></td>
                         <td><?= format_date_th($g['event_date']) ?></td>
                         <td><span class="badge cd-badge-category"><?= (int) $g['img_count'] ?> ภาพ</span></td>
-                        <td class="text-end">
-                            <a href="<?= e(url('admin/gallery/edit.php?id=' . (int) $g['gallery_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i> แก้ไข / อัลบั้ม</a>
-                            <form action="<?= e(url('admin/gallery/delete.php')) ?>" method="POST" class="d-inline" onsubmit="return confirm('ยืนยันการลบกิจกรรมนี้?');">
-                                <?= csrf_field() ?>
-                                <input type="hidden" name="id" value="<?= (int) $g['gallery_id'] ?>">
-                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <a href="<?= e(url('admin/gallery/edit.php?id=' . (int) $g['gallery_id'])) ?>" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i> แก้ไข / อัลบั้ม</a>
+                                <form action="<?= e(url('admin/gallery/delete.php')) ?>" method="POST" class="d-inline js-delete-form" data-item-name="<?= e($g['title']) ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $g['gallery_id'] ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

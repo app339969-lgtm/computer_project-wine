@@ -26,13 +26,15 @@ require_once __DIR__ . '/../includes/header.php';
                         <td><?= (int) $f['sort_order'] ?></td>
                         <td class="fw-semibold"><?= e($f['question']) ?></td>
                         <td class="text-muted"><?= e($f['answer']) ?></td>
-                        <td class="text-end">
-                            <a href="<?= e(url('admin/faq/edit.php?id=' . (int) $f['faq_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
-                            <form action="<?= e(url('admin/faq/delete.php')) ?>" method="POST" class="d-inline" onsubmit="return confirm('ยืนยันการลบคำถามนี้?');">
-                                <?= csrf_field() ?>
-                                <input type="hidden" name="id" value="<?= (int) $f['faq_id'] ?>">
-                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-                            </form>
+                        <td class="text-end text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <a href="<?= e(url('admin/faq/edit.php?id=' . (int) $f['faq_id'])) ?>" class="btn btn-sm btn-outline-primary" title="แก้ไข"><i class="fa-solid fa-pen"></i></a>
+                                <form action="<?= e(url('admin/faq/delete.php')) ?>" method="POST" class="d-inline js-delete-form" data-item-name="<?= e($f['question']) ?>">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="id" value="<?= (int) $f['faq_id'] ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="ลบ"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 <?php endforeach; ?>

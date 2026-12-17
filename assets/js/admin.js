@@ -12,4 +12,37 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.readAsDataURL(file);
         });
     });
+
+    // Bootstrap Delete Confirmation Modal
+    const modalEl = document.getElementById('cdDeleteModal');
+    const modalText = document.getElementById('cdDeleteModalText');
+    const confirmBtn = document.getElementById('cdConfirmDeleteBtn');
+    let pendingForm = null;
+
+    if (modalEl && typeof bootstrap !== 'undefined') {
+        const bsModal = new bootstrap.Modal(modalEl);
+
+        document.querySelectorAll('.js-delete-form').forEach((form) => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                pendingForm = form;
+                const itemName = form.getAttribute('data-item-name') || 'รายการนี้';
+                if (modalText) {
+                    modalText.textContent = `คุณต้องการลบ "${itemName}" ใช่หรือไม่?`;
+                }
+                bsModal.show();
+            });
+        });
+
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+                if (pendingForm) {
+                    const formToSubmit = pendingForm;
+                    pendingForm = null;
+                    bsModal.hide();
+                    formToSubmit.submit();
+                }
+            });
+        }
+    }
 });
