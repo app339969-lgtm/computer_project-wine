@@ -35,14 +35,11 @@ $menu = [
 <div class="container-fluid">
     <div class="row">
         <aside class="col-lg-3 col-xl-2 admin-sidebar p-3 d-flex flex-column">
-            <a href="<?= e(url('admin/dashboard.php')) ?>" class="text-white text-decoration-none mb-4 px-2 pt-2 d-block">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="cd-brand-logo-wrap">
-                        <img src="<?= e(url('assets/images/logo.png?v=2')) ?>" alt="<?= e(SITE_NAME) ?>" class="cd-brand-logo">
-                    </span>
-                    <div class="fw-bold lh-1">Admin Panel</div>
-                </div>
-                <div class="text-cd-yellow text-nowrap mt-2" style="font-size: 0.68rem; letter-spacing: -0.2px;"><?= e(SITE_NAME) ?></div>
+            <a href="<?= e(url('admin/dashboard.php')) ?>" class="d-flex align-items-center gap-2 text-white text-decoration-none mb-4 px-2 pt-2">
+                <span class="cd-brand-logo-wrap">
+                    <img src="<?= e(url('assets/images/logo.png?v=2')) ?>" alt="<?= e(SITE_NAME) ?>" class="cd-brand-logo">
+                </span>
+                <div class="fw-bold lh-1">Admin Panel</div>
             </a>
             <ul class="nav flex-column flex-grow-1">
                 <?php foreach ($menu as $m): ?>
