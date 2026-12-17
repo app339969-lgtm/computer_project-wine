@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $pageTitle = 'บุคลากร';
 $pdo = getDB();
-$teachers = $pdo->query('SELECT teacher_id, full_name, position, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
+$teachers = $pdo->query('SELECT teacher_id, full_name, position, education, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
 
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -30,7 +30,10 @@ require_once __DIR__ . '/includes/header.php';
                                      alt="<?= e($t['full_name']) ?>" class="cd-teacher-avatar">
                             </div>
                             <h6 class="fw-bold mb-1 text-cd-blue"><?= e($t['full_name']) ?></h6>
-                            <div class="text-muted small mb-2"><?= e($t['position']) ?></div>
+                            <div class="text-muted small mb-1"><?= e($t['position']) ?></div>
+                            <?php if (!empty($t['education'])): ?>
+                                <div class="text-muted mb-2" style="font-size:0.78rem;"><i class="fa-solid fa-graduation-cap me-1 text-cd-blue"></i><?= e($t['education']) ?></div>
+                            <?php endif; ?>
                             <?php if (!empty($t['specialty'])): ?>
                                 <div class="mt-auto pt-2 border-top w-100">
                                     <span class="badge cd-badge-category mb-1">ด้าน</span>

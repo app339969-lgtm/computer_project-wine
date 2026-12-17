@@ -6,7 +6,7 @@ require_login();
 
 $pdo = getDB();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: 0;
-$stmt = $pdo->prepare('SELECT teacher_id, full_name, position, specialty, image FROM teachers WHERE teacher_id = :id LIMIT 1');
+$stmt = $pdo->prepare('SELECT teacher_id, full_name, position, education, specialty, image FROM teachers WHERE teacher_id = :id LIMIT 1');
 $stmt->execute([':id' => $id]);
 $t = $stmt->fetch();
 if (!$t) {
@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $fullName = trim($_POST['full_name'] ?? '');
         $position = trim($_POST['position'] ?? '');
+        $education = trim($_POST['education'] ?? '');
         $specialty = trim($_POST['specialty'] ?? '');
         $imageUrl = trim($_POST['image_url'] ?? $t['image']);
 
@@ -32,10 +33,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = $upload['error'];
             } else {
                 $upd = $pdo->prepare(
-                    'UPDATE teachers SET full_name=:name, position=:pos, specialty=:sp, image=:img WHERE teacher_id=:id'
+                    'UPDATE teachers SET full_name=:name, position=:pos, education=:edu, specialty=:sp, image=:img WHERE teacher_id=:id'
                 );
                 $upd->execute([
-                    ':name' => $fullName, ':pos' => $position, ':sp' => $specialty, ':img' => $upload['path'], ':id' => $id,
+                    ':name' => $fullName, ':pos' => $position, ':edu' => $education, ':sp' => $specialty, ':img' => $upload['path'], ':id' => $id,
                 ]);
                 set_flash('success', 'แก้ไขข้อมูลบุคลากรเรียบร้อยแล้ว');
                 redirect('admin/teachers/index.php');
@@ -55,6 +56,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?= csrf_field() ?>
         <div class="mb-3"><label class="form-label fw-semibold small">ชื่อ-นามสกุล *</label><input type="text" name="full_name" class="form-control" required value="<?= e($t['full_name']) ?>"></div>
         <div class="mb-3"><label class="form-label fw-semibold small">ตำแหน่ง *</label><input type="text" name="position" class="form-control" required value="<?= e($t['position']) ?>"></div>
+        <div class="mb-3"><label class="form-label fw-semibold small">วุฒิการศึกษา</label><input type="text" name="education" class="form-control" value="<?= e($t['education'] ?? '') ?>"></div>
         <div class="mb-3"><label class="form-label fw-semibold small">ด้าน</label><input type="text" name="specialty" class="form-control" value="<?= e($t['specialty'] ?? '') ?>"></div>
         <div class="mb-3">
             <label class="form-label fw-semibold small">อัปโหลดรูปภาพใหม่</label>

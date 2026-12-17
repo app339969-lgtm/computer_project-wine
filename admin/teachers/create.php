@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $fullName = trim($_POST['full_name'] ?? '');
         $position = trim($_POST['position'] ?? '');
+        $education = trim($_POST['education'] ?? '');
         $specialty = trim($_POST['specialty'] ?? '');
         $imageUrl = trim($_POST['image_url'] ?? '');
 
@@ -22,10 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $error = $upload['error'];
             } else {
                 $stmt = getDB()->prepare(
-                    'INSERT INTO teachers (full_name, position, specialty, image) VALUES (:name, :pos, :sp, :img)'
+                    'INSERT INTO teachers (full_name, position, education, specialty, image) VALUES (:name, :pos, :edu, :sp, :img)'
                 );
                 $stmt->execute([
-                    ':name' => $fullName, ':pos' => $position, ':sp' => $specialty, ':img' => $upload['path'],
+                    ':name' => $fullName, ':pos' => $position, ':edu' => $education, ':sp' => $specialty, ':img' => $upload['path'],
                 ]);
                 set_flash('success', 'เพิ่มข้อมูลบุคลากรเรียบร้อยแล้ว');
                 redirect('admin/teachers/index.php');
@@ -45,6 +46,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?= csrf_field() ?>
         <div class="mb-3"><label class="form-label fw-semibold small">ชื่อ-นามสกุล *</label><input type="text" name="full_name" class="form-control" required></div>
         <div class="mb-3"><label class="form-label fw-semibold small">ตำแหน่ง *</label><input type="text" name="position" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label fw-semibold small">วุฒิการศึกษา</label><input type="text" name="education" class="form-control" placeholder="เช่น วท.ม. เทคโนโลยีสารสนเทศ"></div>
         <div class="mb-3"><label class="form-label fw-semibold small">ด้าน</label><input type="text" name="specialty" class="form-control" placeholder="เช่น การพัฒนาเว็บ, ระบบเครือข่าย, กราฟิก"></div>
         <div class="mb-3">
             <label class="form-label fw-semibold small">อัปโหลดรูปภาพ</label>

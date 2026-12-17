@@ -6,7 +6,7 @@ require_login();
 
 $adminTitle = 'จัดการข้อมูลบุคลากรและครูผู้สอน';
 $adminActive = 'teachers';
-$teachers = getDB()->query('SELECT teacher_id, full_name, position, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
+$teachers = getDB()->query('SELECT teacher_id, full_name, position, education, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
 
 require_once __DIR__ . '/../includes/header.php';
 ?>
@@ -19,7 +19,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="cd-card p-4">
     <div class="table-responsive">
         <table class="table table-hover align-middle small mb-0">
-            <thead><tr><th style="width:72px;">รูป</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>ด้าน</th><th class="text-end">จัดการ</th></tr></thead>
+            <thead><tr><th style="width:72px;">รูป</th><th>ชื่อ-นามสกุล</th><th>ตำแหน่ง</th><th>วุฒิการศึกษา</th><th>ด้าน</th><th class="text-end">จัดการ</th></tr></thead>
             <tbody>
                 <?php foreach ($teachers as $t): ?>
                     <tr>
@@ -29,6 +29,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </td>
                         <td class="fw-semibold"><?= e($t['full_name']) ?></td>
                         <td><?= e($t['position']) ?></td>
+                        <td class="text-muted"><?= e($t['education'] ?? '') ?></td>
                         <td class="text-muted"><?= e($t['specialty'] ?? '') ?></td>
                         <td class="text-end">
                             <a href="<?= e(url('admin/teachers/edit.php?id=' . (int) $t['teacher_id'])) ?>" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-pen"></i></a>
