@@ -37,11 +37,6 @@ $navLinks = [
                         </a>
                     </li>
                 <?php endforeach; ?>
-                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-                    <a class="btn btn-cd-yellow btn-sm px-3" href="<?= e(url('admin/login.php')) ?>">
-                        <i class="fa-solid fa-shield-halved me-1"></i>Admin
-                    </a>
-                </li>
             </ul>
         </div>
     </div>
