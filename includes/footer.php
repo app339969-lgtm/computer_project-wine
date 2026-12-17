@@ -3,20 +3,26 @@
 $greeterTeachers = [];
 if (isset($pdo) && $pdo instanceof PDO) {
     $rows = $pdo->query('SELECT teacher_id, full_name, position, specialty, image FROM teachers ORDER BY sort_order ASC, teacher_id ASC')->fetchAll();
-    $inviteTemplates = [
-        'สวัสดีครับ/ค่ะ ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์! มาเรียนด้วยกันนะครับ/คะ 💻',
-        'สนใจเทคโนโลยีและนวัตกรรมดิจิทัล มาสมัครเรียนกับพวกเราได้เลยนะครับ/คะ ✨',
-        'ที่นี่เน้นลงมือปฏิบัติจริง จบแล้วมีงานทำแน่นอน มาเรียนด้วยกันนะครับ/คะ 🚀',
-    ];
     foreach ($rows as $idx => $tr) {
-        $cleanName = preg_replace('/^(นางสาว|นาย|นาง|อ\.ดร\.|อ\.|ดร\.|อาจารย์)\s*/u', '', trim($tr['full_name']));
+        $rawName = trim($tr['full_name']);
+        $isFemale = (bool) preg_match('/^(นางสาว|นาง|น\.ส\.)/u', $rawName);
+        $hi = $isFemale ? 'ค่ะ' : 'ครับ';
+        $end = $isFemale ? 'นะคะ' : 'นะครับ';
+
+        $cleanName = preg_replace('/^(นางสาว|นาย|นาง|อ\.ดร\.|อ\.|ดร\.|อาจารย์)\s*/u', '', $rawName);
         $nameParts = preg_split('/\s+/u', trim((string) $cleanName));
         $firstName = $nameParts[0] ?? 'อาจารย์';
         $teacherCall = 'อาจารย์' . $firstName;
         $sp = trim((string) ($tr['specialty'] ?? ''));
+
+        $fallbackMsgs = [
+            "สวัสดี{$hi} {$teacherCall} ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์! มาเรียนด้วยกัน{$end} 💻",
+            "สวัสดี{$hi} สนใจเทคโนโลยีและนวัตกรรมดิจิทัล มาสมัครเรียนกับพวกเราได้เลย{$end} ✨",
+            "สวัสดี{$hi} ที่นี่เน้นลงมือปฏิบัติจริง จบแล้วมีงานทำแน่นอน มาเรียนด้วยกัน{$end} 🚀",
+        ];
         $msg = $sp !== ''
-            ? "สวัสดีครับ/ค่ะ {$teacherCall} ยินดีต้อนรับ! มาเรียนรู้ด้าน{$sp} และเทคโนโลยีคอมพิวเตอร์กับพวกเราที่วิทยาลัยเทคนิคนางรองนะครับ/คะ 🎓"
-            : $inviteTemplates[$idx % count($inviteTemplates)];
+            ? "สวัสดี{$hi} {$teacherCall} ยินดีต้อนรับ! มาเรียนรู้ด้าน{$sp} และเทคโนโลยีคอมพิวเตอร์กับพวกเราที่วิทยาลัยเทคนิคนางรอง{$end} 🎓"
+            : $fallbackMsgs[$idx % count($fallbackMsgs)];
         $greeterTeachers[] = [
             'id'         => (int) $tr['teacher_id'],
             'full_name'  => 'อาจารย์ ' . trim((string) $cleanName),
