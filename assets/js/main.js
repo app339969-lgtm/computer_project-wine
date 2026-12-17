@@ -111,4 +111,31 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // Animated Mascot ("น้องคอมพ์") toggle & greetings
+    const mascotBtn = document.getElementById('cdMascotBtn');
+    const mascotBubble = document.getElementById('cdMascotBubble');
+    const mascotClose = document.getElementById('cdMascotClose');
+    const mascotGreeting = document.getElementById('cdMascotGreeting');
+    const greetings = [
+        'สวัสดีครับ! น้องคอมพ์ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์ สนใจดูเมนูไหนเลือกได้เลยครับ 👋',
+        'อยากเรียนเขียนโปรแกรม เว็บ หรือเครือข่าย ดูหลักสูตร ปวช./ปวส. ได้เลยนะครับ 💻',
+        'สามารถกดปุ่ม 🌙 ด้านบนเพื่อลองโหมดมืดเรืองแสงได้ด้วยนะครับ ✨',
+    ];
+    let greetIdx = 0;
+
+    if (mascotBtn && mascotBubble) {
+        mascotBtn.addEventListener('click', () => {
+            const isClosed = mascotBubble.classList.toggle('is-closed');
+            if (!isClosed && mascotGreeting) {
+                greetIdx = (greetIdx + 1) % greetings.length;
+                mascotGreeting.textContent = greetings[greetIdx];
+            }
+        });
+    }
+    if (mascotClose && mascotBubble) {
+        mascotClose.addEventListener('click', () => {
+            mascotBubble.classList.add('is-closed');
+        });
+    }
 });

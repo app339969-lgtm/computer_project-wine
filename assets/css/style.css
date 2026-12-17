@@ -233,6 +233,128 @@ html {
     box-shadow: 0 -4px 28px rgba(245, 197, 66, 0.16);
 }
 
+/* Animated IT Robot Mascot ("น้องคอมพ์") */
+.cd-mascot-widget {
+    position: fixed;
+    right: 22px;
+    bottom: 76px;
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.cd-mascot-btn {
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    animation: mascotFloat 3.4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 16px rgba(14, 40, 75, 0.28));
+    transition: transform 0.25s ease;
+}
+
+.cd-mascot-btn:hover {
+    transform: scale(1.1) translateY(-4px);
+}
+
+.cd-mascot-arm {
+    transform-origin: 68px 54px;
+    animation: mascotWave 2.2s ease-in-out infinite;
+}
+
+.cd-mascot-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mascotBlink 4.2s infinite;
+}
+
+.cd-mascot-antenna-tip {
+    animation: mascotPulse 1.8s ease-in-out infinite;
+}
+
+.cd-mascot-bubble {
+    width: 260px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--cd-border);
+    border-top: 3px solid var(--cd-yellow);
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    box-shadow: 0 14px 36px rgba(14, 40, 75, 0.18);
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.cd-mascot-bubble.is-closed {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.88) translateY(10px);
+    pointer-events: none;
+}
+
+.cd-mascot-tag {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--cd-yellow);
+    color: var(--cd-blue-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="dark"] .cd-mascot-bubble {
+    background: rgba(19, 34, 56, 0.95);
+    border-color: rgba(56, 189, 248, 0.35);
+    border-top-color: var(--cd-yellow);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.25), 0 0 18px rgba(245, 197, 66, 0.18);
+}
+
+[data-theme="dark"] .cd-mascot-btn {
+    filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 8px rgba(245, 197, 66, 0.35));
+}
+
+@keyframes mascotFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes mascotWave {
+    0%, 55%, 100% { transform: rotate(0deg); }
+    65% { transform: rotate(-22deg); }
+    75% { transform: rotate(10deg); }
+    85% { transform: rotate(-18deg); }
+}
+
+@keyframes mascotBlink {
+    0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+    48%, 98% { transform: scaleY(0.1); }
+}
+
+@keyframes mascotPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@media (max-width: 575.98px) {
+    .cd-mascot-widget {
+        right: 14px;
+        bottom: 72px;
+    }
+    .cd-mascot-btn {
+        width: 60px;
+        height: 60px;
+    }
+}
+
 body {
     font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
     background-color: var(--cd-bg);
