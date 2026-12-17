@@ -22,11 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$upload['ok']) {
                 $error = $upload['error'];
             } else {
+                $nextOrder = (int) getDB()->query('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM teachers')->fetchColumn();
                 $stmt = getDB()->prepare(
-                    'INSERT INTO teachers (full_name, position, education, specialty, image) VALUES (:name, :pos, :edu, :sp, :img)'
+                    'INSERT INTO teachers (full_name, position, education, specialty, image, sort_order) VALUES (:name, :pos, :edu, :sp, :img, :ord)'
                 );
                 $stmt->execute([
-                    ':name' => $fullName, ':pos' => $position, ':edu' => $education, ':sp' => $specialty, ':img' => $upload['path'],
+                    ':name' => $fullName, ':pos' => $position, ':edu' => $education, ':sp' => $specialty, ':img' => $upload['path'], ':ord' => $nextOrder,
                 ]);
                 set_flash('success', 'เพิ่มข้อมูลบุคลากรเรียบร้อยแล้ว');
                 redirect('admin/teachers/index.php');

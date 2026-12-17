@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS teachers (
     image VARCHAR(255) DEFAULT '',
     email VARCHAR(120) DEFAULT '',
     phone VARCHAR(40) DEFAULT '',
+    sort_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

@@ -6,7 +6,7 @@ require_once __DIR__ . '/includes/functions.php';
 
 $pageTitle = 'บุคลากร';
 $pdo = getDB();
-$teachers = $pdo->query('SELECT teacher_id, full_name, position, education, specialty, image FROM teachers ORDER BY teacher_id ASC')->fetchAll();
+$teachers = $pdo->query('SELECT teacher_id, full_name, position, education, specialty, image FROM teachers ORDER BY sort_order ASC, teacher_id ASC')->fetchAll();
 
 require_once __DIR__ . '/includes/header.php';
 ?>
