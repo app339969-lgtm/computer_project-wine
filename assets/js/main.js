@@ -112,27 +112,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Animated Mascot ("น้องคอมพ์") toggle & greetings
+    // Rotating Teachers Greeter Widget (10 teachers)
+    const greeterDataEl = document.getElementById('cdTeacherGreeterData');
     const mascotBtn = document.getElementById('cdMascotBtn');
     const mascotBubble = document.getElementById('cdMascotBubble');
     const mascotClose = document.getElementById('cdMascotClose');
-    const mascotGreeting = document.getElementById('cdMascotGreeting');
-    const greetings = [
-        'สวัสดีครับ! น้องคอมพ์ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์ สนใจดูเมนูไหนเลือกได้เลยครับ 👋',
-        'อยากเรียนเขียนโปรแกรม เว็บ หรือเครือข่าย ดูหลักสูตร ปวช./ปวส. ได้เลยนะครับ 💻',
-        'สามารถกดปุ่ม 🌙 ด้านบนเพื่อลองโหมดมืดเรืองแสงได้ด้วยนะครับ ✨',
-    ];
-    let greetIdx = 0;
+    const mascotNext = document.getElementById('cdMascotNext');
+    const greeterAvatar = document.getElementById('cdGreeterAvatar');
+    const greeterTag = document.getElementById('cdGreeterTag');
+    const greeterName = document.getElementById('cdGreeterName');
+    const greeterRole = document.getElementById('cdGreeterRole');
+    const greeterMsg = document.getElementById('cdGreeterMsg');
+    const greeterDetailLink = document.getElementById('cdGreeterDetailLink');
 
-    if (mascotBtn && mascotBubble) {
+    let teachersList = [];
+    if (greeterDataEl) {
+        try { teachersList = JSON.parse(greeterDataEl.textContent || '[]'); } catch {}
+    }
+
+    let teacherIdx = 0;
+    const renderTeacherGreeter = (idx) => {
+        if (!teachersList.length) return;
+        const t = teachersList[idx % teachersList.length];
+        if (greeterAvatar) {
+            greeterAvatar.classList.add('is-switching');
+            setTimeout(() => {
+                greeterAvatar.src = t.image;
+                greeterAvatar.alt = t.full_name;
+                greeterAvatar.classList.remove('is-switching');
+            }, 160);
+        }
+        if (greeterTag) greeterTag.textContent = t.short_name;
+        if (greeterName) greeterName.textContent = t.full_name;
+        if (greeterRole) greeterRole.textContent = t.position;
+        if (greeterMsg) greeterMsg.textContent = t.greeting;
+        if (greeterDetailLink) greeterDetailLink.href = t.detail_url;
+    };
+
+    if (teachersList.length > 0 && mascotBtn && mascotBubble) {
+        setInterval(() => {
+            const isClosed = mascotBubble.classList.contains('is-closed');
+            if (isClosed) {
+                teacherIdx = (teacherIdx + 1) % teachersList.length;
+                renderTeacherGreeter(teacherIdx);
+            }
+        }, 5000);
+
         mascotBtn.addEventListener('click', () => {
             const isClosed = mascotBubble.classList.toggle('is-closed');
-            if (!isClosed && mascotGreeting) {
-                greetIdx = (greetIdx + 1) % greetings.length;
-                mascotGreeting.textContent = greetings[greetIdx];
+            if (!isClosed) {
+                renderTeacherGreeter(teacherIdx);
             }
         });
     }
+
+    if (mascotNext && teachersList.length > 0) {
+        mascotNext.addEventListener('click', () => {
+            teacherIdx = (teacherIdx + 1) % teachersList.length;
+            renderTeacherGreeter(teacherIdx);
+        });
+    }
+
     if (mascotClose && mascotBubble) {
         mascotClose.addEventListener('click', () => {
             mascotBubble.classList.add('is-closed');

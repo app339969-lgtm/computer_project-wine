@@ -246,8 +246,8 @@ html {
 }
 
 .cd-mascot-btn {
-    width: 72px;
-    height: 72px;
+    width: 74px;
+    height: 74px;
     padding: 0;
     border: none;
     background: transparent;
@@ -257,8 +257,23 @@ html {
     transition: transform 0.25s ease;
 }
 
+.cd-teacher-greeter-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--cd-yellow);
+    background: #fff;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cd-teacher-greeter-avatar.is-switching {
+    opacity: 0.35;
+    transform: scale(0.92);
+}
+
 .cd-mascot-btn:hover {
-    transform: scale(1.1) translateY(-4px);
+    transform: scale(1.08) translateY(-4px);
 }
 
 .cd-mascot-arm {

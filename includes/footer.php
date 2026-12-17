@@ -1,4 +1,33 @@
 </main>
+<?php
+$greeterTeachers = [];
+if (isset($pdo) && $pdo instanceof PDO) {
+    $rows = $pdo->query('SELECT teacher_id, full_name, position, specialty, image FROM teachers ORDER BY sort_order ASC, teacher_id ASC')->fetchAll();
+    $inviteTemplates = [
+        'สวัสดีครับ/ค่ะ ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์! มาเรียนด้วยกันนะครับ/คะ 💻',
+        'สนใจเทคโนโลยีและนวัตกรรมดิจิทัล มาสมัครเรียนกับพวกเราได้เลยนะครับ/คะ ✨',
+        'ที่นี่เน้นลงมือปฏิบัติจริง จบแล้วมีงานทำแน่นอน มาเรียนด้วยกันนะครับ/คะ 🚀',
+    ];
+    foreach ($rows as $idx => $tr) {
+        $nameParts = preg_split('/\s+/u', trim($tr['full_name']));
+        $shortName = $nameParts[1] ?? ($nameParts[0] ?? 'อาจารย์');
+        $sp = trim((string) ($tr['specialty'] ?? ''));
+        $msg = $sp !== ''
+            ? "สวัสดีครับ/ค่ะ {$tr['full_name']} ยินดีต้อนรับ! มาเรียนรู้ด้าน{$sp} และเทคโนโลยีคอมพิวเตอร์กับพวกเราที่วิทยาลัยเทคนิคนางรองนะครับ/คะ 🎓"
+            : $inviteTemplates[$idx % count($inviteTemplates)];
+        $greeterTeachers[] = [
+            'id'         => (int) $tr['teacher_id'],
+            'full_name'  => $tr['full_name'],
+            'short_name' => $shortName,
+            'position'   => $tr['position'],
+            'image'      => image_src($tr['image'], 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'),
+            'greeting'   => $msg,
+            'detail_url' => url('teacher_detail.php?id=' . (int) $tr['teacher_id']),
+        ];
+    }
+}
+$firstTeacher = $greeterTeachers[0] ?? null;
+?>
 <footer class="cd-footer pt-5 pb-4 mt-5">
     <div class="container">
         <div class="row g-4">
@@ -49,53 +78,41 @@
         </div>
     </div>
 </footer>
-<div class="cd-mascot-widget" aria-label="ผู้ช่วยน้องคอมพ์">
+
+<?php if ($firstTeacher): ?>
+<script id="cdTeacherGreeterData" type="application/json"><?= json_encode($greeterTeachers, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+<div class="cd-mascot-widget" aria-label="คณาจารย์ทักทายและชักชวนมาเรียน">
     <div id="cdMascotBubble" class="cd-mascot-bubble is-closed">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="fw-bold small text-cd-blue"><i class="fa-solid fa-robot me-1 text-cd-yellow"></i>น้องคอมพ์ (IT Mascot)</span>
-            <button type="button" id="cdMascotClose" class="btn-close" style="font-size:0.65rem;" aria-label="ปิด"></button>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <div>
+                <div id="cdGreeterName" class="fw-bold small text-cd-blue lh-sm"><?= e($firstTeacher['full_name']) ?></div>
+                <div id="cdGreeterRole" class="text-muted" style="font-size:0.72rem;"><?= e($firstTeacher['position']) ?></div>
+            </div>
+            <button type="button" id="cdMascotClose" class="btn-close flex-shrink-0" style="font-size:0.65rem;" aria-label="ปิด"></button>
         </div>
-        <p id="cdMascotGreeting" class="small text-secondary mb-2">สวัสดีครับ! น้องคอมพ์ยินดีต้อนรับสู่แผนกวิชาคอมพิวเตอร์ สนใจดูเมนูไหนเลือกได้เลยครับ 👋</p>
+        <p id="cdGreeterMsg" class="small text-secondary mb-2"><?= e($firstTeacher['greeting']) ?></p>
+        <div class="d-flex gap-1 mb-2">
+            <button type="button" id="cdMascotNext" class="btn btn-outline-secondary btn-sm py-1 flex-grow-1" style="font-size:0.75rem;">
+                <i class="fa-solid fa-forward me-1"></i>อาจารย์ท่านถัดไป
+            </button>
+            <a id="cdGreeterDetailLink" href="<?= e($firstTeacher['detail_url']) ?>" class="btn btn-outline-primary btn-sm py-1" style="font-size:0.75rem;">ประวัติ</a>
+        </div>
         <div class="d-grid gap-1">
-            <a href="<?= e(url('curriculum.php')) ?>" class="btn btn-cd-blue btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-graduation-cap me-1"></i>หลักสูตร ปวช./ปวส.</a>
-            <a href="<?= e(url('teachers.php')) ?>" class="btn btn-outline-primary btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-chalkboard-user me-1"></i>ดูข้อมูลบุคลากร</a>
-            <a href="<?= e(url('news.php')) ?>" class="btn btn-outline-primary btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-newspaper me-1"></i>ข่าวรับสมัคร / กิจกรรม</a>
-            <a href="<?= e(url('contact.php')) ?>" class="btn btn-cd-yellow btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-comments me-1"></i>ติดต่อแผนก</a>
+            <a href="<?= e(url('curriculum.php')) ?>" class="btn btn-cd-blue btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-graduation-cap me-1"></i>ดูหลักสูตร ปวช./ปวส.</a>
+            <a href="<?= e(url('contact.php')) ?>" class="btn btn-cd-yellow btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-comments me-1"></i>สนใจสมัครเรียน / ติดต่อแผนก</a>
         </div>
     </div>
-    <button type="button" id="cdMascotBtn" class="cd-mascot-btn position-relative" title="คุยกับน้องคอมพ์">
-        <svg viewBox="0 0 90 90" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
-            <!-- Antenna -->
-            <line x1="45" y1="10" x2="45" y2="20" stroke="#F5C542" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="45" cy="8" r="4.5" fill="#F5C542" class="cd-mascot-antenna-tip"/>
-            <!-- Waving Right Arm -->
-            <g class="cd-mascot-arm">
-                <rect x="65" y="45" width="12" height="7" rx="3.5" fill="#F5C542"/>
-                <circle cx="77" cy="48.5" r="4.5" fill="#173D70" stroke="#F5C542" stroke-width="2"/>
-            </g>
-            <!-- Left Arm -->
-            <rect x="13" y="48" width="11" height="7" rx="3.5" fill="#F5C542"/>
-            <!-- Head & Body -->
-            <rect x="22" y="19" width="46" height="34" rx="12" fill="#173D70" stroke="#F5C542" stroke-width="2.5"/>
-            <!-- Screen Visor -->
-            <rect x="28" y="26" width="34" height="20" rx="7" fill="#0e284b"/>
-            <!-- Eyes -->
-            <circle cx="38" cy="35" r="3.6" fill="#F5C542" class="cd-mascot-eye"/>
-            <circle cx="52" cy="35" r="3.6" fill="#F5C542" class="cd-mascot-eye"/>
-            <!-- Smile -->
-            <path d="M40 41 Q45 45 50 41" stroke="#38bdf8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <!-- Torso -->
-            <rect x="27" y="55" width="36" height="21" rx="8" fill="#173D70" stroke="#F5C542" stroke-width="2"/>
-            <circle cx="45" cy="65" r="4.5" fill="#F5C542"/>
-        </svg>
-        <span class="cd-mascot-tag">น้องคอมพ์</span>
+    <button type="button" id="cdMascotBtn" class="cd-mascot-btn position-relative" title="คณาจารย์ทักทาย">
+        <img id="cdGreeterAvatar" src="<?= e($firstTeacher['image']) ?>" alt="<?= e($firstTeacher['full_name']) ?>" class="cd-teacher-greeter-avatar">
+        <span id="cdGreeterTag" class="cd-mascot-tag"><?= e($firstTeacher['short_name']) ?></span>
     </button>
 </div>
+<?php endif; ?>
 
 <button id="cdBackToTop" class="cd-back-to-top" type="button" aria-label="กลับขึ้นด้านบน">
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= e(url('assets/js/main.js?v=8')) ?>"></script>
+<script src="<?= e(url('assets/js/main.js?v=9')) ?>"></script>
 </body>
 </html>
