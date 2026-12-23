@@ -1061,7 +1061,7 @@ main {
     }
 }
 
-/* Intro Splash Curtain */
+/* Intro Splash Curtain (Smooth Split Left-Right) */
 .cd-intro-splash {
     display: none;
 }
@@ -1078,21 +1078,88 @@ html.cd-intro-active .cd-intro-splash {
     align-items: center;
     justify-content: center;
     padding: 1.5rem;
-    background: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.16) 0%, transparent 55%),
-                linear-gradient(145deg, #07162b 0%, #102a4e 52%, #173d70 100%);
-    transform: translateY(0);
-    transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    background: transparent;
     cursor: pointer;
+    overflow: hidden;
 }
 
 html.cd-intro-active .cd-intro-splash.is-leaving {
-    transform: translateY(-100%);
     pointer-events: none;
 }
 
+.cd-intro-curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(50% + 1px);
+    background: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #07162b 0%, #102a4e 52%, #173d70 100%);
+    background-size: 100vw 100%;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1) 0.1s;
+    z-index: 1;
+}
+
+.cd-intro-curtain-left {
+    left: 0;
+    background-position: left top;
+}
+
+.cd-intro-curtain-right {
+    right: 0;
+    background-position: right top;
+}
+
+html.cd-intro-active .cd-intro-splash.is-leaving .cd-intro-curtain-left {
+    transform: translate3d(-102%, 0, 0);
+    border-right: 1px solid rgba(245, 197, 66, 0.42);
+    box-shadow: 12px 0 36px rgba(4, 12, 26, 0.55);
+}
+
+html.cd-intro-active .cd-intro-splash.is-leaving .cd-intro-curtain-right {
+    transform: translate3d(102%, 0, 0);
+    border-left: 1px solid rgba(245, 197, 66, 0.42);
+    box-shadow: -12px 0 36px rgba(4, 12, 26, 0.55);
+}
+
+.cd-intro-seam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%) scaleY(0.15);
+    background: linear-gradient(180deg, transparent 0%, rgba(245, 197, 66, 0.95) 50%, transparent 100%);
+    box-shadow: 0 0 18px rgba(245, 197, 66, 0.75);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+html.cd-intro-active .cd-intro-splash.is-leaving .cd-intro-seam {
+    animation: introSeamSplit 0.65s ease-out forwards;
+}
+
 .cd-intro-inner {
+    position: relative;
+    z-index: 3;
     text-align: center;
     max-width: 360px;
+    will-change: transform, opacity;
+    transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease;
+}
+
+html.cd-intro-active .cd-intro-splash.is-leaving .cd-intro-inner {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(1.06);
+}
+
+@keyframes introSeamSplit {
+    0% { opacity: 0; transform: translateX(-50%) scaleY(0.2); }
+    25% { opacity: 0.95; transform: translateX(-50%) scaleY(1); }
+    100% { opacity: 0; transform: translateX(-50%) scaleY(1); }
 }
 
 .cd-intro-logo-card {

@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
             introSplash.classList.add('is-leaving');
             setTimeout(() => {
                 document.documentElement.classList.remove('cd-intro-active');
-            }, 740);
+            }, 1100);
         };
         const autoTimer = setTimeout(dismissIntro, 1200);
         introSplash.addEventListener('click', () => {

@@ -170,6 +170,6 @@ $firstTeacher = $greeterTeachers[0] ?? null;
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= e(url('assets/js/main.js?v=13')) ?>"></script>
+<script src="<?= e(url('assets/js/main.js?v=14')) ?>"></script>
 </body>
 </html>
