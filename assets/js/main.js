@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Intro Splash Curtain (once per session)
+    const introSplash = document.getElementById('cdIntroSplash');
+    if (introSplash && document.documentElement.classList.contains('cd-intro-active')) {
+        let dismissed = false;
+        const dismissIntro = () => {
+            if (dismissed) return;
+            dismissed = true;
+            try { sessionStorage.setItem('cd_intro_seen', '1'); } catch {}
+            introSplash.classList.add('is-leaving');
+            setTimeout(() => {
+                document.documentElement.classList.remove('cd-intro-active');
+            }, 740);
+        };
+        const autoTimer = setTimeout(dismissIntro, 1200);
+        introSplash.addEventListener('click', () => {
+            clearTimeout(autoTimer);
+            dismissIntro();
+        });
+    }
+
     // Theme toggle (Light / Dark)
     const applyThemeIcon = (theme) => {
         document.querySelectorAll('.js-theme-toggle i').forEach((icon) => {

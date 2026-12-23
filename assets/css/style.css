@@ -1060,3 +1060,107 @@ main {
         transform: none !important;
     }
 }
+
+/* Intro Splash Curtain */
+.cd-intro-splash {
+    display: none;
+}
+
+html.cd-intro-active body {
+    overflow: hidden;
+}
+
+html.cd-intro-active .cd-intro-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: radial-gradient(circle at 50% 42%, rgba(245, 197, 66, 0.16) 0%, transparent 55%),
+                linear-gradient(145deg, #07162b 0%, #102a4e 52%, #173d70 100%);
+    transform: translateY(0);
+    transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease;
+    cursor: pointer;
+}
+
+html.cd-intro-active .cd-intro-splash.is-leaving {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.cd-intro-inner {
+    text-align: center;
+    max-width: 360px;
+}
+
+.cd-intro-logo-card {
+    width: 176px;
+    height: 176px;
+    margin: 0 auto 1.25rem;
+    padding: 10px;
+    border-radius: 28px;
+    background: #ffffff;
+    border: 3px solid var(--cd-yellow);
+    box-shadow: 0 0 0 10px rgba(245, 197, 66, 0.14), 0 22px 48px rgba(4, 12, 26, 0.55);
+    animation: introLogoPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cd-intro-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 18px;
+    display: block;
+}
+
+.cd-intro-title {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    animation: introTextRise 0.55s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cd-intro-subtitle {
+    color: var(--cd-yellow);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 1.1rem;
+    animation: introTextRise 0.55s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cd-intro-bar {
+    width: 150px;
+    height: 4px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    animation: introTextRise 0.45s 0.32s ease both;
+}
+
+.cd-intro-bar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cd-yellow), #fde68a);
+    transform-origin: left center;
+    animation: introProgress 1.15s ease-out forwards;
+}
+
+@keyframes introLogoPop {
+    0% { opacity: 0; transform: scale(0.76) translateY(14px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes introTextRise {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes introProgress {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
