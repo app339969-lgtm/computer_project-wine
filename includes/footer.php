@@ -9,10 +9,10 @@ if (isset($pdo) && $pdo instanceof PDO) {
         $hi = $isFemale ? 'ค่ะ' : 'ครับ';
         $end = $isFemale ? 'นะคะ' : 'นะครับ';
 
-        $cleanName = preg_replace('/^(นางสาว|นาย|นาง|อ\.ดร\.|อ\.|ดร\.|อาจารย์)\s*/u', '', $rawName);
+        $cleanName = preg_replace('/^(นางสาว|นาย|นาง|อ\.ดร\.|อ\.|ดร\.|อาจารย์|ครู)\s*/u', '', $rawName);
         $nameParts = preg_split('/\s+/u', trim((string) $cleanName));
-        $firstName = $nameParts[0] ?? 'อาจารย์';
-        $teacherCall = 'อาจารย์' . $firstName;
+        $firstName = $nameParts[0] ?? 'ครู';
+        $teacherCall = 'ครู' . $firstName;
         $sp = trim((string) ($tr['specialty'] ?? ''));
 
         $fallbackMsgs = [
@@ -25,7 +25,7 @@ if (isset($pdo) && $pdo instanceof PDO) {
             : $fallbackMsgs[$idx % count($fallbackMsgs)];
         $greeterTeachers[] = [
             'id'         => (int) $tr['teacher_id'],
-            'full_name'  => 'อาจารย์ ' . trim((string) $cleanName),
+            'full_name'  => 'ครู ' . trim((string) $cleanName),
             'short_name' => $teacherCall,
             'position'   => $tr['position'],
             'image'      => image_src($tr['image'], 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80'),
@@ -80,16 +80,18 @@ $firstTeacher = $greeterTeachers[0] ?? null;
             </div>
         </div>
         <hr class="border-secondary my-4 opacity-25">
-        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
-            <span>&copy; <?= date('Y') ?> <?= e($deptHeader['department_name'] ?? SITE_NAME) ?>. All rights reserved.</span>
-            <span>Developed with PHP 8+, MySQL (PDO) &amp; Bootstrap 5</span>
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+            <span class="opacity-75">&copy; <?= date('Y') ?> <?= e($deptHeader['department_name'] ?? SITE_NAME) ?>. All rights reserved.</span>
+            <a href="<?= e(url('admin/login.php')) ?>" class="cd-footer-admin-btn" title="เข้าสู่ระบบผู้ดูแล">
+                <i class="fa-solid fa-shield-halved me-1"></i>Admin
+            </a>
         </div>
     </div>
 </footer>
 
 <?php if ($firstTeacher): ?>
 <script id="cdTeacherGreeterData" type="application/json"><?= json_encode($greeterTeachers, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
-<div class="cd-mascot-widget" aria-label="คณาจารย์ทักทายและชักชวนมาเรียน">
+<div class="cd-mascot-widget" aria-label="คุณครูทักทายและชักชวนมาเรียน">
     <div id="cdMascotBubble" class="cd-mascot-bubble is-closed">
         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
             <div>
@@ -101,7 +103,7 @@ $firstTeacher = $greeterTeachers[0] ?? null;
         <p id="cdGreeterMsg" class="small text-secondary mb-2"><?= e($firstTeacher['greeting']) ?></p>
         <div class="d-flex gap-1 mb-2">
             <button type="button" id="cdMascotNext" class="btn btn-outline-secondary btn-sm py-1 flex-grow-1" style="font-size:0.75rem;">
-                <i class="fa-solid fa-forward me-1"></i>อาจารย์ท่านถัดไป
+                <i class="fa-solid fa-forward me-1"></i>ครูท่านถัดไป
             </button>
             <a id="cdGreeterDetailLink" href="<?= e($firstTeacher['detail_url']) ?>" class="btn btn-outline-primary btn-sm py-1" style="font-size:0.75rem;">ประวัติ</a>
         </div>
@@ -110,7 +112,7 @@ $firstTeacher = $greeterTeachers[0] ?? null;
             <a href="<?= e(url('contact.php')) ?>" class="btn btn-cd-yellow btn-sm py-1" style="font-size:0.78rem;"><i class="fa-solid fa-comments me-1"></i>สนใจสมัครเรียน / ติดต่อแผนก</a>
         </div>
     </div>
-    <button type="button" id="cdMascotBtn" class="cd-mascot-btn position-relative" title="คณาจารย์ทักทาย">
+    <button type="button" id="cdMascotBtn" class="cd-mascot-btn position-relative" title="คุณครูทักทาย">
         <svg viewBox="0 0 92 132" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
             <defs>
                 <clipPath id="cdTeacherFaceClip">

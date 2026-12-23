@@ -878,6 +878,24 @@ main {
     padding-left: 4px;
 }
 
+.cd-footer a.cd-footer-admin-btn {
+    color: rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.78rem;
+    margin-right: 3.25rem;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.cd-footer a.cd-footer-admin-btn:hover {
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    padding-left: 0.65rem;
+}
+
 /* About & Curriculum Decorative Motion */
 @keyframes floatSlow {
     0%, 100% { transform: translateY(0); }
