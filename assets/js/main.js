@@ -1,22 +1,60 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Intro Splash Curtain (once per session)
+    // Intro Splash Curtain (once per session: Logo -> Peek 10 Teachers -> Tuck -> Split Open)
     const introSplash = document.getElementById('cdIntroSplash');
     if (introSplash && document.documentElement.classList.contains('cd-intro-active')) {
+        const hasPeekers = introSplash.querySelectorAll('.cd-intro-peek-item').length > 0;
         let dismissed = false;
-        const dismissIntro = () => {
+        const timers = [];
+
+        const finishIntro = () => {
+            try { sessionStorage.setItem('cd_intro_seen', '1'); } catch {}
+            introSplash.classList.remove('is-peeking', 'is-tucking');
+            introSplash.classList.add('is-leaving');
+            timers.push(setTimeout(() => {
+                document.documentElement.classList.remove('cd-intro-active');
+            }, 900));
+        };
+
+        const dismissIntroNow = () => {
             if (dismissed) return;
             dismissed = true;
+            timers.forEach((id) => clearTimeout(id));
             try { sessionStorage.setItem('cd_intro_seen', '1'); } catch {}
-            introSplash.classList.add('is-leaving');
-            setTimeout(() => {
-                document.documentElement.classList.remove('cd-intro-active');
-            }, 1100);
+            if (introSplash.classList.contains('is-peeking')) {
+                introSplash.classList.remove('is-peeking');
+                introSplash.classList.add('is-tucking');
+                setTimeout(finishIntro, 240);
+            } else {
+                finishIntro();
+            }
         };
-        const autoTimer = setTimeout(dismissIntro, 1200);
-        introSplash.addEventListener('click', () => {
-            clearTimeout(autoTimer);
-            dismissIntro();
-        });
+
+        if (hasPeekers) {
+            timers.push(setTimeout(() => {
+                if (!dismissed) introSplash.classList.add('is-peeking');
+            }, 1050));
+            timers.push(setTimeout(() => {
+                if (!dismissed) {
+                    introSplash.classList.remove('is-peeking');
+                    introSplash.classList.add('is-tucking');
+                }
+            }, 2750));
+            timers.push(setTimeout(() => {
+                if (!dismissed) {
+                    dismissed = true;
+                    finishIntro();
+                }
+            }, 3050));
+        } else {
+            timers.push(setTimeout(() => {
+                if (!dismissed) {
+                    dismissed = true;
+                    finishIntro();
+                }
+            }, 1200));
+        }
+
+        introSplash.addEventListener('click', dismissIntroNow);
     }
 
     // Theme toggle (Light / Dark)
