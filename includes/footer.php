@@ -120,34 +120,45 @@ $firstTeacher = $greeterTeachers[0] ?? null;
                 </clipPath>
             </defs>
             <!-- Ground Shadow -->
-            <ellipse cx="46" cy="126" rx="22" ry="4" fill="rgba(14,40,75,0.22)"/>
-            <!-- Legs & Shoes -->
-            <g class="cd-mascot-legs">
+            <ellipse class="cd-mascot-shadow" cx="46" cy="126" rx="22" ry="4" fill="rgba(14,40,75,0.22)"/>
+            <!-- Independent Legs & Shoes -->
+            <g class="cd-mascot-leg-l">
                 <rect x="34" y="96" width="9" height="24" rx="4" fill="#0e284b"/>
-                <rect x="49" y="96" width="9" height="24" rx="4" fill="#0e284b"/>
                 <ellipse cx="38" cy="121" rx="7" ry="3.5" fill="#1e293b"/>
+            </g>
+            <g class="cd-mascot-leg-r">
+                <rect x="49" y="96" width="9" height="24" rx="4" fill="#0e284b"/>
                 <ellipse cx="54" cy="121" rx="7" ry="3.5" fill="#1e293b"/>
             </g>
-            <!-- Left Arm holding Tablet -->
-            <g class="cd-mascot-left-arm">
-                <path d="M30 64 Q18 74 22 86" stroke="#173D70" stroke-width="9" stroke-linecap="round" fill="none"/>
-                <rect x="13" y="74" width="16" height="20" rx="3" fill="#38bdf8" stroke="#F5C542" stroke-width="2"/>
-            </g>
-            <!-- Suit Torso -->
-            <rect x="28" y="57" width="36" height="42" rx="12" fill="#173D70" stroke="#F5C542" stroke-width="2"/>
-            <!-- White Shirt & Gold Tie -->
-            <polygon points="40,57 52,57 46,74" fill="#ffffff"/>
-            <polygon points="44,61 48,61 49,78 46,83 43,78" fill="#F5C542"/>
-            <!-- Waving Right Arm -->
-            <g class="cd-mascot-arm">
-                <path d="M62 66 Q76 54 80 40" stroke="#173D70" stroke-width="9" stroke-linecap="round" fill="none"/>
-                <circle cx="80" cy="39" r="5" fill="#fde68a" stroke="#F5C542" stroke-width="1.5"/>
+            <g class="cd-mascot-torso">
+                <!-- Left Arm holding Tablet -->
+                <g class="cd-mascot-left-arm">
+                    <path d="M30 64 Q18 74 22 86" stroke="#173D70" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    <rect x="13" y="74" width="16" height="20" rx="3" fill="#38bdf8" stroke="#F5C542" stroke-width="2"/>
+                </g>
+                <!-- Suit Torso -->
+                <rect x="28" y="57" width="36" height="42" rx="12" fill="#173D70" stroke="#F5C542" stroke-width="2"/>
+                <!-- White Shirt & Gold Tie -->
+                <polygon points="40,57 52,57 46,74" fill="#ffffff"/>
+                <polygon points="44,61 48,61 49,78 46,83 43,78" fill="#F5C542"/>
+                <!-- Waving Right Arm -->
+                <g class="cd-mascot-arm">
+                    <path d="M62 66 Q76 54 80 40" stroke="#173D70" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    <circle cx="80" cy="39" r="5" fill="#fde68a" stroke="#F5C542" stroke-width="1.5"/>
+                </g>
             </g>
             <!-- Real Teacher Face Head (zoomed to face/head only) -->
-            <circle cx="46" cy="30" r="25.5" fill="#ffffff" stroke="#F5C542" stroke-width="3"/>
-            <image id="cdGreeterSvgImg" class="cd-teacher-svg-img" x="8" y="-2" width="76" height="76"
-                   href="<?= e($firstTeacher['image']) ?>" xlink:href="<?= e($firstTeacher['image']) ?>"
-                   preserveAspectRatio="xMidYMin slice" clip-path="url(#cdTeacherFaceClip)"/>
+            <g class="cd-mascot-head">
+                <circle cx="46" cy="30" r="25.5" fill="#ffffff" stroke="#F5C542" stroke-width="3"/>
+                <image id="cdGreeterSvgImg" class="cd-teacher-svg-img" x="8" y="-2" width="76" height="76"
+                       href="<?= e($firstTeacher['image']) ?>" xlink:href="<?= e($firstTeacher['image']) ?>"
+                       preserveAspectRatio="xMidYMin slice" clip-path="url(#cdTeacherFaceClip)"/>
+                <!-- Startled Sweat Drops -->
+                <g class="cd-mascot-sweat">
+                    <path d="M74 16 C77 20, 77 24, 74 25 C71 24, 71 20, 74 16 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
+                    <path d="M79 25 C81 28, 81 31, 79 32 C77 31, 77 28, 79 25 Z" fill="#38bdf8" stroke="#ffffff" stroke-width="0.8"/>
+                </g>
+            </g>
         </svg>
         <span class="cd-mascot-shock">! ว้าย!</span>
         <span id="cdGreeterTag" class="cd-mascot-tag"><?= e($firstTeacher['short_name']) ?></span>
@@ -159,6 +170,6 @@ $firstTeacher = $greeterTeachers[0] ?? null;
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="<?= e(url('assets/js/main.js?v=11')) ?>"></script>
+<script src="<?= e(url('assets/js/main.js?v=12')) ?>"></script>
 </body>
 </html>

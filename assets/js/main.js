@@ -205,9 +205,26 @@ document.addEventListener('DOMContentLoaded', () => {
         let hasMoved = false;
         let startX = 0;
         let startY = 0;
+        let prevX = 0;
         let origLeft = 0;
         let origTop = 0;
+        let targetTilt = 0;
+        let currentTilt = 0;
+        let physicsRaf = null;
         let dropTimer = null;
+
+        const runDragPhysics = () => {
+            if (!dragging || !hasMoved) {
+                physicsRaf = null;
+                return;
+            }
+            currentTilt += (targetTilt - currentTilt) * 0.24;
+            targetTilt *= 0.82;
+            const legLag = Math.max(-18, Math.min(18, -currentTilt * 0.75));
+            mascotWidget.style.setProperty('--drag-tilt', currentTilt.toFixed(2) + 'deg');
+            mascotWidget.style.setProperty('--leg-lag', legLag.toFixed(2) + 'deg');
+            physicsRaf = requestAnimationFrame(runDragPhysics);
+        };
 
         mascotBtn.addEventListener('pointerdown', (e) => {
             if (e.button !== undefined && e.button !== 0) return;
@@ -216,8 +233,11 @@ document.addEventListener('DOMContentLoaded', () => {
             hasMoved = false;
             startX = e.clientX;
             startY = e.clientY;
+            prevX = e.clientX;
             origLeft = rect.left;
             origTop = rect.top;
+            targetTilt = 0;
+            currentTilt = 0;
             mascotBtn.setPointerCapture(e.pointerId);
         });
 
@@ -225,6 +245,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!dragging) return;
             const dx = e.clientX - startX;
             const dy = e.clientY - startY;
+            const vx = e.clientX - prevX;
+            prevX = e.clientX;
+
             if (!hasMoved && Math.hypot(dx, dy) >= 6) {
                 hasMoved = true;
                 mascotWidget.classList.remove('is-dropped');
@@ -232,8 +255,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (mascotBubble && !mascotBubble.classList.contains('is-closed')) {
                     mascotBubble.classList.add('is-closed');
                 }
+                if (!physicsRaf) {
+                    physicsRaf = requestAnimationFrame(runDragPhysics);
+                }
             }
             if (hasMoved) {
+                targetTilt = Math.max(-24, Math.min(24, -vx * 1.45));
                 applyMascotPos(origLeft + dx, origTop + dy);
             }
         });
@@ -241,6 +268,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const endDrag = (e) => {
             if (!dragging) return;
             dragging = false;
+            if (physicsRaf) {
+                cancelAnimationFrame(physicsRaf);
+                physicsRaf = null;
+            }
+            mascotWidget.style.setProperty('--drag-tilt', '0deg');
+            mascotWidget.style.setProperty('--leg-lag', '0deg');
             try {
                 if (mascotBtn.hasPointerCapture(e.pointerId)) {
                     mascotBtn.releasePointerCapture(e.pointerId);
@@ -255,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearTimeout(dropTimer);
                 dropTimer = setTimeout(() => {
                     mascotWidget.classList.remove('is-dropped');
-                }, 460);
+                }, 580);
 
                 const rect = mascotWidget.getBoundingClientRect();
                 const clamped = applyMascotPos(rect.left, rect.top);
